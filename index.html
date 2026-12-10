@@ -168,13 +168,75 @@ footer img{width:120px;height:auto;opacity:.75}
 .nts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 14px;margin:0;font-size:14px;line-height:1.4}
 .nts dt{font-weight:700}
 .nts dd{margin:0}
+
+/* ---------- NATAL 2026: só com <body class="natal"> (o script põe até 25/12) ---------- */
+:root{--natal:#14402F;--ouro:#E8C27A;--menta:#F1F6F2;--menta-t:#3E4B44}
+.n2-eb,.n2-cont,.n2-fim{display:none}
+.natal .top{background:var(--natal);color:#fff;position:relative;overflow:hidden}
+.natal .top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:12px;background:radial-gradient(circle at 12px 12px,var(--page) 10.5px,transparent 11px) repeat-x;background-size:24px 12px;pointer-events:none}
+.natal .top .wrap{position:relative;z-index:1;padding-block:20px 30px}
+.natal .top img{filter:brightness(0) invert(1)}
+.natal .top .upd{color:rgba(255,255,255,.84)}
+.natal .top .hint{color:rgba(255,255,255,.75)}
+.natal .top .dl{background:#fff;color:var(--natal)}
+.natal .top .ask{background:transparent;color:#fff;border-color:rgba(255,255,255,.92)}
+.natal .n2-eb{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--ouro)}
+.n2-eb svg{width:12px;height:12px;flex:none}
+.natal .n2-cont{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700}
+.n2-cont b{color:var(--ouro)}
+.natal .n2-fim{display:inline;color:var(--natal);font-weight:700}
+.natal .fab{background:var(--natal)}
+.neve{position:absolute;inset:0;pointer-events:none;z-index:0}
+.neve i{position:absolute;top:-12px;border-radius:50%;background:#fff;animation:n2cai linear infinite}
+@keyframes n2cai{to{transform:translate3d(22px,360px,0)}}
+@media (prefers-reduced-motion:reduce){.neve i{animation:none}}
+.n2{display:flex;flex-direction:column;gap:26px}
+.n2-wrap{display:flex;flex-direction:column;scroll-margin-top:80px}
+.n2-wrap .sec-head{margin:0;border-radius:18px 18px 0 0}
+.sec-head.verde{background:var(--natal)}
+.sec-head.verde .eb{color:var(--ouro)}
+.n2-box{background:var(--card);border-radius:0 0 18px 18px;padding:16px 14px 18px;display:flex;flex-direction:column;gap:16px}
+.n2-sub{margin:0;font-size:13.5px;color:var(--soft)}
+.n2-q{display:flex;flex-direction:column;gap:8px}
+.n2-q h3{margin:0;font-size:14px;font-weight:800}
+.n2-ch{display:flex;flex-wrap:wrap;gap:6px}
+.n2-ch button{background:var(--chip);color:var(--ink);border:0;border-radius:999px;padding:9px 15px;min-height:42px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.n2-ch button[aria-pressed="true"]{background:var(--natal);color:#fff}
+.n2-res{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.n2-rt{margin:0;font-size:16px;font-weight:800;letter-spacing:-.01em}
+.n2-box .card{background:#F7F7F5}
+.n2-mais{align-self:center;background:var(--card);color:var(--ink);border:1.5px solid var(--ink);border-radius:999px;padding:10px 20px;min-height:44px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.n2-vazio{margin:0;font-size:14px;color:var(--soft)}
+.ph .n2-selo{position:absolute;right:0;top:0;z-index:1;display:inline-flex;align-items:center;gap:.3em;background:var(--natal);color:#fff;border-radius:999px;padding:.28em .7em;font-size:.78em;font-weight:700;line-height:1.2;white-space:nowrap}
+.ph .n2-selo svg{width:1em;height:1em;flex:none}
+.n2-amigo{background:var(--menta);border:1.5px dashed var(--natal);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.n2-amigo h2{margin:0;font-size:20px;font-weight:800;letter-spacing:-.02em;color:var(--natal)}
+.n2-amigo p{margin:0;font-size:14px;color:var(--menta-t)}
+.n2-amigo .bts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.n2-amigo button{background:var(--natal);color:#fff;border:0;border-radius:999px;padding:10px 16px;min-height:44px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+/* Ficha: pedir pelo WhatsApp (fica sempre, não só no Natal) */
+.wpp{margin:18px 0 4px;background:var(--menta);border:1.5px dashed var(--natal);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.wpp .hd{display:flex;align-items:center;gap:10px}
+.wpp .hd .c{width:36px;height:36px;border-radius:999px;background:var(--natal);color:#fff;display:grid;place-items:center;flex:none}
+.wpp .hd svg{width:18px;height:18px}
+.wpp .hd b{display:block;font-size:17px;font-weight:800;letter-spacing:-.02em}
+.wpp .hd span{display:block;font-size:12.5px;color:var(--menta-t)}
+.wpp-tams{display:flex;flex-wrap:wrap;gap:6px}
+.wpp-tams button{border:1.5px solid #CFDDD4;background:#fff;border-radius:999px;padding:8px 14px;min-height:40px;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
+.wpp-tams button[aria-pressed="true"]{border-color:var(--natal);background:var(--natal);color:#fff}
+.wpp-bt{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--natal);color:#fff;text-decoration:none;border-radius:999px;min-height:48px;padding:12px 18px;font-weight:800;font-size:15px}
+.wpp-bt svg{width:19px;height:19px;flex:none}
+.wpp-ml{font-size:12px;font-weight:600;color:var(--menta-t)}
+.wpp-msg{margin:4px 0 0;background:#fff;border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:13.5px;line-height:1.45}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
+    <span class="n2-eb"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.6H21l-5.5 4 2.1 6.6L12 15.2 6.4 19.2l2.1-6.6L3 8.6h6.8z"/></svg>Natal 2026<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.6H21l-5.5 4 2.1 6.6L12 15.2 6.4 19.2l2.1-6.6L3 8.6h6.8z"/></svg></span>
     <img src="img/logo-preto.png" alt="Chamoun Perfumes Importados" width="600" height="132">
     <span class="upd num" id="upd"></span>
+    <span class="n2-cont" id="n2-cont"></span>
     <div class="acts">
       <button class="ask" id="ask-top" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>Me ajuda a escolher</span></button>
       <a class="dl" id="dl" href="catalogo.pdf" download="Catalogo-Chamoun.pdf" target="_blank" rel="noopener" data-goatcounter-click="Baixou o PDF" data-goatcounter-title="Baixou o PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg><span>Baixar catálogo em PDF</span></a>
@@ -200,7 +262,7 @@ footer img{width:120px;height:auto;opacity:.75}
 
 <main class="wrap" id="main"></main>
 
-<footer><div class="wrap"><img src="img/logo-preto.png" alt="" width="600" height="132"><span class="num" id="upd2"></span></div></footer>
+<footer><div class="wrap"><img src="img/logo-preto.png" alt="" width="600" height="132"><span class="num" id="upd2"></span><span class="n2-fim">Boas festas da Chamoun!</span></div></footer>
 
 <button class="fab off" id="ask-fab" type="button" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>Me ajuda a escolher</span></button>
 
@@ -248,6 +310,7 @@ footer img{width:120px;height:auto;opacity:.75}
     const ph = el('div', 'ph');
     if (p.img) { const i = el('img'); i.src = p.img; i.alt = p.marca + ' ' + p.nome; i.loading = 'lazy'; i.decoding = 'async'; ph.append(i); }
     else ph.append(el('span', 'none'));
+    if (NAT.on && p._ideia) ph.append(selo());
     const pr = el('div', 'pr num');
     const v = el('div', 'v'); v.append(el('b', '', 'R$ ' + money(p.vista)), el('span', '', 'à vista'));
     const ap = el('div', 'a'); ap.append(el('b', '', 'R$ ' + money(p.parcelado)), el('span', '', 'a prazo'));
@@ -261,6 +324,7 @@ footer img{width:120px;height:auto;opacity:.75}
   }
   function render() {
     const main = document.getElementById('main'); main.replaceChildren();
+    if (NAT.on && sec === 'Todos' && !q) main.append(blocoNatal());
     const words = norm(q).split(/\s+/).filter(Boolean);
     let shown = 0;
     for (const s of secoes) {
@@ -666,6 +730,7 @@ footer img{width:120px;height:auto;opacity:.75}
       row.append(el('span', 'ml', t.ml ? t.ml + ' ml' : 'Preço'), pv); sz.append(row);
     }
     shB.append(sz);
+    shB.append(caixaWhats(g));
     if (p.acordes && p.acordes.length) {
       shB.append(el('div', 'h4', 'Acordes principais'));
       const ac = el('div', 'acc'); p.acordes.slice(0, 8).forEach((a, i) => ac.append(el('span', 'tg' + (i < 3 ? '' : ' l'), a))); shB.append(ac);
@@ -689,6 +754,139 @@ footer img{width:120px;height:auto;opacity:.75}
       src.append('Acordes e notas: ', Object.assign(el('a', '', /fragrantica/.test(host) ? 'Fragrantica' : host), { href: p.fonte, target: '_blank', rel: 'noopener' }), '.');
       shB.append(src);
     }
+  }
+
+  /* =====================================================================
+     NATAL 2026 (some sozinho depois de 25/12, fuso de São Paulo)
+     e botão "Pedir pelo WhatsApp" na ficha (fica sempre)
+     ===================================================================== */
+  const NAT = (() => {
+    const [y, m, d] = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date()).split('-').map(Number);
+    const dias = Math.round((Date.UTC(2026, 11, 25) - Date.UTC(y, m - 1, d)) / 864e5);
+    return { dias, on: dias >= 0 };
+  })();
+  const WA_SITE = '5528999229377';   // WhatsApp do site: +55 28 99922-9377
+  const ico = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
+  const SVG = (d) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+  const ICO_PRES = SVG('<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/>');
+  const ICO_CHAT = SVG('<path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5z"/>');
+
+  if (NAT.on) {
+    document.body.classList.add('natal');
+    document.getElementById('n2-cont').innerHTML = NAT.dias === 0 ? '<b>Feliz Natal!</b>' : (NAT.dias === 1 ? 'Falta <b>1 dia</b> para o Natal' : 'Faltam <b>' + NAT.dias + ' dias</b> para o Natal');
+    const top = document.querySelector('.top'); const box = el('div', 'neve'); box.setAttribute('aria-hidden', 'true');
+    const calmo = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    for (let i = 0; i < 28; i++) {
+      const f = el('i'); const tam = 2 + Math.random() * 4;
+      f.style.width = f.style.height = tam.toFixed(1) + 'px'; f.style.left = (Math.random() * 100).toFixed(1) + '%'; f.style.opacity = (.35 + Math.random() * .5).toFixed(2);
+      if (calmo) f.style.top = (Math.random() * 92).toFixed(1) + '%';
+      else { const dur = 7 + Math.random() * 9; f.style.animationDuration = dur.toFixed(1) + 's'; f.style.animationDelay = (-Math.random() * dur).toFixed(1) + 's'; }
+      box.append(f);
+    }
+    top.prepend(box);
+  }
+
+  // Sugestões da Chamoun (aparecem com o selo "Presente" e são o padrão do "Encontre o presente")
+  const IDEIAS = [['Carolina Herrera', 'Good Girl', 80], ['Paco Rabanne', '1 Million', 100], ['Lancôme', 'La Vie Est Belle', 100],
+    ['Carolina Herrera', '212 VIP Black', 100], ['Paco Rabanne', 'Invictus Victory Absolu', 100], ['Lattafa', 'Yara', 100]];
+  const ideias = IDEIAS.map(([mk, nm, ml]) => {
+    const p = D.produtos.find((x) => norm(x.marca) === norm(mk) && norm(x.nome) === norm(nm) && Number(x.ml) === ml);
+    if (p) p._ideia = true; return p;
+  }).filter(Boolean);
+  function selo() { const s = el('span', 'n2-selo'); s.append(ico(ICO_PRES), 'Presente'); return s; }
+
+  // "Encontre o presente": 3 perguntas, resultado na hora
+  const PQ = { quem: 'tanto', max: 0, gosto: 'naosei' }; let PQlim = 9, n2Res = null, n2N = null; const botoesPQ = {};
+  const OPC_QUEM = [['ele', 'Para ele'], ['ela', 'Para ela'], ['tanto', 'Tanto faz']];
+  const OPC_MAX = [[300, 'Até R$ 300'], [400, 'Até R$ 400'], [500, 'Até R$ 500'], [700, 'Até R$ 700'], [0, 'Sem limite']];
+  const OPC_GOSTO = [['doce', 'Doce'], ['fresco', 'Fresco'], ['amadeirado', 'Amadeirado'], ['floral', 'Floral'], ['naosei', 'Não sei']];
+  function achar() {
+    if (PQ.quem === 'tanto' && !PQ.max && PQ.gosto === 'naosei' && ideias.length) return { titulo: 'Ideias de presente da Chamoun', lista: ideias };
+    const out = [];
+    for (const g of grupos) {
+      if (PQ.quem === 'ele' && g.p.secao !== 'Masculinos') continue;
+      if (PQ.quem === 'ela' && g.p.secao !== 'Femininos') continue;
+      const ts = g.tam.filter((t) => !PQ.max || Number(t.vista) <= PQ.max); if (!ts.length) continue;
+      let sc = 1; if (PQ.gosto !== 'naosei') { sc = perfil(g.p)[PQ.gosto] || 0; if (sc < .5) continue; }
+      out.push({ t: ts[ts.length - 1], sc });
+    }
+    out.sort((a, b) => (b.sc - a.sc) || (Number(b.t.vista) - Number(a.t.vista)));
+    const partes = [PQ.quem === 'ele' ? 'para ele' : PQ.quem === 'ela' ? 'para ela' : '', PQ.max ? 'até R$ ' + PQ.max : '',
+      PQ.gosto !== 'naosei' ? OPC_GOSTO.find((o) => o[0] === PQ.gosto)[1].toLowerCase() : ''].filter(Boolean);
+    return { titulo: out.length + (out.length === 1 ? ' opção' : ' opções') + (partes.length ? ' · ' + partes.join(' · ') : ''), lista: out.map((r) => r.t) };
+  }
+  function pergunta(tit, opcs, k) {
+    const box = el('div', 'n2-q'); box.append(el('h3', '', tit));
+    const ch = el('div', 'n2-ch'); ch.setAttribute('role', 'group'); ch.setAttribute('aria-label', tit);
+    botoesPQ[k] = opcs.map(([v, rot]) => {
+      const b = el('button', '', rot); b.type = 'button'; b.setAttribute('aria-pressed', String(PQ[k] === v));
+      b.onclick = () => { PQ[k] = v; PQlim = 9; marcarPerguntas(); desenharAchados(); contar('Natal: ' + rot); };
+      ch.append(b); return [v, b];
+    });
+    box.append(ch); return box;
+  }
+  function marcarPerguntas() { for (const k in botoesPQ) botoesPQ[k].forEach(([v, b]) => b.setAttribute('aria-pressed', String(PQ[k] === v))); }
+  function desenharAchados() {
+    if (!n2Res) return;
+    const r = achar(); n2Res.replaceChildren(); n2N.textContent = r.lista.length + (r.lista.length === 1 ? ' perfume' : ' perfumes');
+    n2Res.append(el('p', 'n2-rt', r.titulo));
+    if (!r.lista.length) { n2Res.append(el('p', 'n2-vazio', 'Nenhum perfume da tabela com essas escolhas. Tente um valor maior ou marque "Não sei".')); return; }
+    const gr = el('div', 'grid'); r.lista.slice(0, PQlim).forEach((p) => gr.append(card(p))); n2Res.append(gr);
+    if (r.lista.length > PQlim) {
+      const m = el('button', 'n2-mais', 'Ver mais ' + Math.min(9, r.lista.length - PQlim)); m.type = 'button';
+      m.onclick = () => { PQlim += 9; desenharAchados(); }; n2Res.append(m);
+    }
+  }
+  function blocoNatal() {
+    const box = el('div', 'n2');
+    const wrap = el('section', 'n2-wrap'); wrap.id = 'presente'; wrap.setAttribute('aria-label', 'Encontre o presente');
+    const head = el('div', 'sec-head verde'); const t = el('div', 't'); t.append(el('span', 'eb', 'Natal 2026'), el('h2', '', 'Encontre o presente'));
+    n2N = el('span', 'n num'); head.append(t, n2N);
+    const corpo = el('div', 'n2-box');
+    corpo.append(el('p', 'n2-sub', 'Responda 3 perguntas e veja as opções da nossa tabela.'),
+      pergunta('Para quem é?', OPC_QUEM, 'quem'), pergunta('Até quanto quer gastar? (à vista)', OPC_MAX, 'max'), pergunta('Do que a pessoa gosta?', OPC_GOSTO, 'gosto'));
+    n2Res = el('div', 'n2-res'); corpo.append(n2Res);
+    wrap.append(head, corpo); box.append(wrap);
+    desenharAchados();
+    if (D.produtos.length) {
+      const menor = Math.min(...D.produtos.map((p) => Number(p.vista)));
+      const am = el('section', 'n2-amigo'); am.setAttribute('aria-label', 'Amigo secreto');
+      am.append(el('h2', '', 'Amigo secreto?'), el('p', '', 'Tem perfume importado a partir de R$ ' + money(menor) + ' à vista.'));
+      const bts = el('div', 'bts');
+      [[300, 'Ver até R$ 300'], [400, 'Ver até R$ 400']].forEach(([v, rot]) => {
+        const b = el('button', '', rot); b.type = 'button';
+        b.onclick = () => { PQ.quem = 'tanto'; PQ.max = v; PQ.gosto = 'naosei'; PQlim = 9; marcarPerguntas(); desenharAchados(); contar('Natal: amigo secreto ' + v); document.getElementById('presente').scrollIntoView({ block: 'start' }); };
+        bts.append(b);
+      });
+      am.append(bts); box.append(am);
+    }
+    return box;
+  }
+
+  // Ficha: pedir pelo WhatsApp com o nome do perfume (fica sempre)
+  function caixaWhats(g) {
+    const p = g.p; let tam = g.tam[0];
+    const box = el('section', 'wpp'); box.setAttribute('aria-label', 'Pedir pelo WhatsApp');
+    const hd = el('div', 'hd'); const c = el('span', 'c'); c.append(ico(ICO_CHAT)); const tx = el('div');
+    tx.append(el('b', '', 'Gostou deste perfume?'), el('span', '', 'Peça direto no WhatsApp da Chamoun.')); hd.append(c, tx); box.append(hd);
+    const msg = el('p', 'wpp-msg'); const a = el('a', 'wpp-bt'); a.target = '_blank'; a.rel = 'noopener'; a.append(ico(ICO_CHAT), 'Pedir pelo WhatsApp');
+    const atualizar = () => {
+      const m = 'Olá! Tenho interesse no perfume ' + p.marca + ' ' + p.nome + (tam.ml ? ' ' + tam.ml + ' ml' : '') + '.';
+      msg.textContent = m; a.href = 'https://wa.me/' + WA_SITE + '?text=' + encodeURIComponent(m);
+    };
+    if (g.tam.length > 1) {
+      const tb = el('div', 'wpp-tams'); tb.setAttribute('role', 'group'); tb.setAttribute('aria-label', 'Tamanho');
+      g.tam.forEach((t) => {
+        const b = el('button', '', t.ml ? t.ml + ' ml' : 'Único'); b.type = 'button'; b.setAttribute('aria-pressed', String(t === tam));
+        b.onclick = () => { tam = t; tb.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); atualizar(); }; tb.append(b);
+      });
+      box.append(tb);
+    }
+    a.onclick = () => contar('WhatsApp: ' + p.marca + ' ' + p.nome + (tam.ml ? ' ' + tam.ml + ' ml' : ''));
+    const ml = el('div'); ml.append(el('span', 'wpp-ml', 'Vai pronta no WhatsApp:'), msg);
+    box.append(a, ml);
+    atualizar();
+    return box;
   }
 
   seg(); render();
