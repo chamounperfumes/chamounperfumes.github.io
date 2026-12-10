@@ -887,20 +887,15 @@ footer img{width:120px;height:auto;opacity:.75}
     return box;
   }
 
-  // Ficha: pedir pelo WhatsApp (nome do cliente + perfume)
-  const K_NOME = 'chamoun-nome-cliente';
+  // Ficha: pedir pelo WhatsApp (mensagem com o nome do perfume)
   function cartaoPresente(g) {
     const p = g.p; let tam = g.tam[0];
     const box = el('section', 'n2-cartao'); box.setAttribute('aria-label', 'Pedir pelo WhatsApp');
     const hd = el('div', 'hd'); const c = el('span', 'c'); c.append(ico(ICO_CHAT)); const tx = el('div');
     tx.append(el('b', '', 'Gostou deste perfume?'), el('span', '', 'Peça direto no WhatsApp da Chamoun.')); hd.append(c, tx); box.append(hd);
     const msg = el('p', 'n2-msg'); const a = el('a', 'n2-wa'); a.target = '_blank'; a.rel = 'noopener'; a.append(ico(ICO_CHAT), 'Pedir pelo WhatsApp');
-    const ln = el('label', 'f'); const nome = el('input'); nome.type = 'text'; nome.maxLength = 40; nome.placeholder = 'Ex.: Ana'; nome.autocomplete = 'given-name';
-    try { nome.value = localStorage.getItem(K_NOME) || ''; } catch {}
-    ln.append('Seu nome', nome);
     const atualizar = () => {
-      const vn = nome.value.trim();
-      const m = 'Olá!' + (vn ? ' Meu nome é ' + vn + '.' : '') + ' Tenho interesse no ' + p.marca + ' ' + p.nome + (tam.ml ? ' ' + tam.ml + ' ml' : '') + ' (R$ ' + money(tam.vista) + ' à vista).';
+      const m = 'Olá! Tenho interesse no perfume ' + p.marca + ' ' + p.nome + (tam.ml ? ' ' + tam.ml + ' ml' : '') + '.';
       msg.textContent = m; a.href = 'https://wa.me/' + WA_LOJA + '?text=' + encodeURIComponent(m);
     };
     if (g.tam.length > 1) {
@@ -911,10 +906,9 @@ footer img{width:120px;height:auto;opacity:.75}
       });
       box.append(tb);
     }
-    nome.addEventListener('input', () => { atualizar(); try { localStorage.setItem(K_NOME, nome.value.trim()); } catch {} });
     a.onclick = () => contar('WhatsApp: ' + p.marca + ' ' + p.nome);
     const ml = el('div'); ml.append(el('span', 'n2-ml', 'Vai pronta no WhatsApp:'), msg);
-    box.append(ln, a, ml);
+    box.append(a, ml);
     atualizar();
     return box;
   }
