@@ -213,7 +213,7 @@ footer img{width:120px;height:auto;opacity:.75}
 .n2-amigo p{margin:0;font-size:14px;color:var(--cream-t)}
 .n2-amigo .bts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .n2-amigo button{background:var(--red);color:#fff;border:0;border-radius:999px;padding:10px 16px;min-height:44px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
-.n2-info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.n2-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .n2-info div{background:var(--card);border-radius:14px;padding:12px 10px;display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--soft);min-width:0}
 .n2-info svg{width:20px;height:20px;color:var(--red);margin-bottom:2px}
 .n2-info b{font-size:13px;color:var(--ink);line-height:1.25}
@@ -781,7 +781,7 @@ footer img{width:120px;height:auto;opacity:.75}
     const dias = Math.round((Date.UTC(y, 11, 25) - Date.UTC(y, m - 1, d)) / 864e5);
     return { dias, on: dias >= 0, ano: y };
   })();
-  const WA_LOJA = '';   // número do WhatsApp da loja (só dígitos, com 55 e DDD). Vazio: o WhatsApp pergunta para quem mandar.
+  const WA_LOJA = '5528999229377';   // WhatsApp do site (+55 28 99922-9377), passado pelo dono em 10/12/2026
   const ico = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
   const SVG = (d) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
   const ICO_PRES = SVG('<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/>');
@@ -881,29 +881,26 @@ footer img{width:120px;height:auto;opacity:.75}
       am.append(bts); box.append(am);
     }
     const inf = el('div', 'n2-info');
-    [[ICO_PRES, 'Embalagem para presente', '[a loja oferece? tem custo?]'], [ICO_CAL, 'Peça até', '[data para chegar antes do Natal]'], [ICO_TROCA, 'Troca depois do Natal', '[regra da loja]']]
+    [[ICO_CAL, 'Peça até', '[data para chegar antes do Natal]'], [ICO_TROCA, 'Troca depois do Natal', '[regra da loja]']]
       .forEach(([i, a, b]) => { const d = el('div'); d.append(ico(i), el('b', '', a), el('span', '', b)); inf.append(d); });
     box.append(inf);
     return box;
   }
 
-  // Ficha: cartão de presente
-  function campoTexto(rot, ph) { const l = el('label', 'f'); const i = el('input'); i.type = 'text'; i.maxLength = 40; i.placeholder = ph; i.autocomplete = 'off'; l.append(rot, i); return { l, i }; }
+  // Ficha: pedir pelo WhatsApp (nome do cliente + perfume)
+  const K_NOME = 'chamoun-nome-cliente';
   function cartaoPresente(g) {
     const p = g.p; let tam = g.tam[0];
-    const box = el('section', 'n2-cartao'); box.setAttribute('aria-label', 'Cartão de presente');
-    const hd = el('div', 'hd'); const c = el('span', 'c'); c.append(ico(ICO_PRES)); const tx = el('div');
-    tx.append(el('b', '', 'Vai dar de presente?'), el('span', '', 'Preencha o cartão e peça pelo WhatsApp.')); hd.append(c, tx); box.append(hd);
-    const msg = el('p', 'n2-msg'); const a = el('a', 'n2-wa'); a.target = '_blank'; a.rel = 'noopener'; a.append(ico(ICO_CHAT), 'Pedir de presente no WhatsApp');
-    const para = campoTexto('Para', 'Ex.: Ana'), de = campoTexto('De', 'Ex.: João');
-    const lm = el('label', 'f'); const ta = el('textarea'); ta.maxLength = 140; ta.rows = 2; ta.placeholder = 'Ex.: Feliz Natal! Com carinho.'; lm.append('Mensagem do cartão (opcional)', ta);
-    const lab = el('label', 'n2-emb'); const cb = el('input'); cb.type = 'checkbox'; cb.checked = true;
-    const lt = el('span'); lt.append('Embrulhar para presente', el('small', '', '[a confirmar: a loja oferece? tem custo?]')); lab.append(cb, lt);
+    const box = el('section', 'n2-cartao'); box.setAttribute('aria-label', 'Pedir pelo WhatsApp');
+    const hd = el('div', 'hd'); const c = el('span', 'c'); c.append(ico(ICO_CHAT)); const tx = el('div');
+    tx.append(el('b', '', 'Gostou deste perfume?'), el('span', '', 'Peça direto no WhatsApp da Chamoun.')); hd.append(c, tx); box.append(hd);
+    const msg = el('p', 'n2-msg'); const a = el('a', 'n2-wa'); a.target = '_blank'; a.rel = 'noopener'; a.append(ico(ICO_CHAT), 'Pedir pelo WhatsApp');
+    const ln = el('label', 'f'); const nome = el('input'); nome.type = 'text'; nome.maxLength = 40; nome.placeholder = 'Ex.: Ana'; nome.autocomplete = 'given-name';
+    try { nome.value = localStorage.getItem(K_NOME) || ''; } catch {}
+    ln.append('Seu nome', nome);
     const atualizar = () => {
-      let m = 'Olá! Quero o ' + p.marca + ' ' + p.nome + (tam.ml ? ' ' + tam.ml + ' ml' : '') + ' (R$ ' + money(tam.vista) + ' à vista) de presente de Natal.';
-      if (cb.checked) m += ' Pode embrulhar para presente?';
-      const vp = para.i.value.trim(), vd = de.i.value.trim(), vm = ta.value.trim();
-      if (vp || vd || vm) m += '\nCartão:' + (vp ? ' Para: ' + vp + '.' : '') + (vd ? ' De: ' + vd + '.' : '') + (vm ? ' Mensagem: "' + vm + '"' : '');
+      const vn = nome.value.trim();
+      const m = 'Olá!' + (vn ? ' Meu nome é ' + vn + '.' : '') + ' Tenho interesse no ' + p.marca + ' ' + p.nome + (tam.ml ? ' ' + tam.ml + ' ml' : '') + ' (R$ ' + money(tam.vista) + ' à vista).';
       msg.textContent = m; a.href = 'https://wa.me/' + WA_LOJA + '?text=' + encodeURIComponent(m);
     };
     if (g.tam.length > 1) {
@@ -914,11 +911,10 @@ footer img{width:120px;height:auto;opacity:.75}
       });
       box.append(tb);
     }
-    const campos = el('div', 'n2-campos'); campos.append(para.l, de.l);
-    [para.i, de.i, ta].forEach((x) => x.addEventListener('input', atualizar)); cb.onchange = atualizar;
-    a.onclick = () => contar('Natal: pediu de presente ' + p.marca + ' ' + p.nome);
+    nome.addEventListener('input', () => { atualizar(); try { localStorage.setItem(K_NOME, nome.value.trim()); } catch {} });
+    a.onclick = () => contar('WhatsApp: ' + p.marca + ' ' + p.nome);
     const ml = el('div'); ml.append(el('span', 'n2-ml', 'Vai pronta no WhatsApp:'), msg);
-    box.append(campos, lm, lab, a, ml, el('p', 'n2-obs', 'No teste, o WhatsApp pergunta para quem mandar. No site de verdade vai direto para o número da loja.'));
+    box.append(ln, a, ml);
     atualizar();
     return box;
   }
