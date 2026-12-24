@@ -8,6 +8,7 @@ Diferenças para o site principal:
 - config["loja"] (endereço, horário, WhatsApp, Instagram) vai junto para o site mostrar.
 - Perfume sem acordes/notas reaproveita o perfil do mesmo perfume no catálogo principal
   (dados/perfumes.json na raiz), se existir lá.
+- Produto listado em loja/dados/esgotados.json (gravado pelo painel da loja) sai com "esgotado": true.
 Imprime quantos produtos ativos entraram no site.
 """
 import json, os, re, sys, unicodedata
@@ -40,6 +41,15 @@ try:
 except Exception:
     pass
 
+# Produtos com 0 no estoque: o painel da loja grava só os ids em loja/dados/esgotados.json
+# (quantidade, custo e vendas ficam no repositório privado chamounperfumes/estoque-loja).
+esgotados = set()
+try:
+    e = json.load(open(os.path.join(os.path.dirname(os.path.abspath(fonte)), "esgotados.json"), encoding="utf-8"))
+    esgotados = {str(i) for i in ((e.get("ids") if isinstance(e, dict) else e) or [])}
+except Exception:
+    pass
+
 docs = []
 for d in brutos:
     d = d.get("data", d) if isinstance(d, dict) else {}
@@ -61,6 +71,8 @@ for d in docs:
     p = {"secao": d["secao"], "marca": d.get("marca", ""), "nome": d.get("nome", ""), "tipo": d.get("tipo", ""),
          "ml": d.get("ml") or None, "vista": d["vista"], "parcelado": d["parcelado"],
          "img": ("img/" + d["foto"] + ".jpg") if d.get("foto") else ""}
+    if str(d.get("id", "")) in esgotados:
+        p["esgotado"] = True
     try:
         if d.get("parcelas"):
             p["parcelas"] = int(d["parcelas"])   # parcelas só deste produto (1 = sem parcelar)

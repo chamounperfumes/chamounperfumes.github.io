@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="painel-versao" content="2026-10-21.1">
+<meta name="painel-versao" content="2026-12-24.1">
 <title>Painel da Loja · Chamoun</title>
 <meta name="theme-color" content="#FFFFFF">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -15,8 +15,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
 /* Painel da LOJA FÍSICA (separado do painel do site online).
-   Os dados ficam no GitHub (loja/dados/perfumes.json e loja/dados/config.json); o botão "Publicar"
-   grava lá e o robô "Publicar loja" monta loja/index.html (a loja não tem PDF). */
+   Catálogo: loja/dados/perfumes.json e loja/dados/config.json; o botão "Publicar" grava lá e o robô
+   "Publicar loja" monta loja/index.html (a loja não tem PDF).
+   Estoque, custo, vendas e clientes esperando: repositório PRIVADO chamounperfumes/estoque-loja (estoque.json),
+   salvo na hora. O site só recebe loja/dados/esgotados.json (ids com 0 no estoque). */
 :root{
   --ground:#F4F4F2; --surface:#FFFFFF; --ink:#121212; --muted:#6B6B66; --faint:#97978F; --line:#E6E6E1;
   --chip:#ECECE8; --ok:#22704A; --warn:#8A5A12; --danger:#B03A2B; --scrim:rgba(18,18,18,.42);
@@ -181,6 +183,100 @@ main.wrap{padding-block:20px 120px;display:flex;flex-direction:column;gap:18px}
 .lj-add{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:14px}
 .lj-add .btn{align-self:flex-start}
 .foot a{color:inherit}
+/* Início e Estoque (estoque, custo e lucro: ficam no repositório privado chamounperfumes/estoque-loja) */
+.views .sm{display:none}
+@media (max-width:520px){.views button{padding:9px 4px;font-size:13.5px}.views .lg{display:none}.views .sm{display:inline}}
+.est-st{margin:0 2px 12px;font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:7px;line-height:1.35}
+.est-st::before{content:"";width:8px;height:8px;border-radius:999px;background:var(--ok);flex:none}
+.est-st.sv::before{background:#C9A227}
+.est-st.er{color:var(--danger)}
+.est-st.er::before{background:var(--danger)}
+#i-box{display:flex;flex-direction:column;gap:18px;margin-bottom:18px}
+.kp-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px}
+.kp-h h2{margin:0;font-size:17px;font-weight:800;letter-spacing:-.01em}
+.mes{display:flex;align-items:center;gap:0;margin-right:-8px}
+.mes span{font-weight:700;font-size:13.5px;text-align:center;min-width:8.5em}
+.mes .btn-text{font-size:20px;min-width:40px;line-height:1}
+.big-n{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:8px 0 0}
+.big-n.neg{color:var(--danger)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.kpis div{background:var(--ground);border-radius:14px;padding:12px 14px;min-width:0}
+.kpis b{display:block;font-size:18px;font-weight:800;letter-spacing:-.02em;line-height:1.15;overflow-wrap:anywhere}
+.kpis span{display:block;font-size:12px;color:var(--muted);margin-top:2px;line-height:1.25}
+@media (max-width:520px){.kpis{grid-template-columns:1fr;gap:6px}.kpis div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 14px}.kpis b{order:2;font-size:17px;white-space:nowrap;overflow-wrap:normal}.kpis span{margin:0;font-size:13px}}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.lk{border:0;background:var(--chip);border-radius:999px;padding:8px 14px;min-height:40px;font-weight:600;font-size:13px;cursor:pointer;color:var(--ink)}
+.lk b{font-weight:800}
+.lk.rd{background:#FBE3DF;color:var(--danger)}
+.hint{margin:10px 0 0;font-size:12.5px;color:var(--muted);line-height:1.45}
+.mv{display:flex;flex-direction:column}
+.mv-r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.mv-r:first-child{border-top:0}
+.mv-r .t{font-weight:700;font-size:14px;line-height:1.3}
+.mv-r .d{font-size:12.5px;color:var(--muted);line-height:1.35}
+.mv-r .v{text-align:right;font-weight:800;font-size:14px;white-space:nowrap}
+.mv-r .v small{display:block;font-weight:600;font-size:12px;color:var(--ok)}
+.mv-r .v small.neg{color:var(--danger)}
+.mv-r .v small.mu{color:var(--muted)}
+.mv-r .ac{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end;margin:-4px -8px -6px 0}
+.mv-r .ac .small{margin-right:auto}
+.esp-r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.esp-r:first-child{border-top:0}
+.esp-r .t{font-weight:700;font-size:14px;line-height:1.3}
+.esp-r .d{font-size:12.5px;color:var(--muted);line-height:1.35}
+.esp-r .ac{display:flex;gap:2px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+@media (max-width:520px){.esp-r{grid-template-columns:1fr}.esp-r .ac{justify-content:flex-start;margin-left:-8px}}
+.btn-sm{min-height:38px;padding:7px 14px;font-size:13px}
+.bd{display:inline-block;margin-left:6px;font-size:10.5px;font-weight:800;border-radius:999px;padding:1px 7px;vertical-align:2px;white-space:nowrap;letter-spacing:0}
+.bd-esg{background:#FBE3DF;color:var(--danger)}
+.bd-sc{background:var(--chip);color:var(--muted)}
+.bd-ok{background:#E3F1E8;color:var(--ok)}
+.bd-esp{background:#FFF1CC;color:var(--warn);border:0;cursor:pointer;font-family:inherit;line-height:inherit}
+.erow{display:grid;grid-template-columns:56px minmax(0,1fr) auto;grid-template-areas:"t i a" "q q q";gap:10px 14px;align-items:center;padding:12px 16px;border-top:1px solid var(--line)}
+.erow:first-child{border-top:0}
+.erow .thumb{grid-area:t}
+.erow .info{grid-area:i;cursor:pointer;border-radius:8px}
+.erow .acts{grid-area:a;flex-direction:column;align-items:stretch;gap:6px}
+.erow .qg{grid-area:q;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:end}
+.erow .lucro{grid-column:1/-1}
+@media (min-width:861px){
+  .erow{grid-template-columns:56px minmax(0,1fr) auto auto;grid-template-areas:"t i q a"}
+  .erow .acts{flex-direction:row;align-items:center}
+  .erow .qg{grid-template-columns:auto 130px 160px}
+  .erow .lucro{grid-column:auto;padding-bottom:4px}
+}
+.stp{display:flex;flex-direction:column;gap:3px}
+.stp>span,.cst>span{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.stp .box{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;width:max-content}
+.stp button{border:0;background:var(--chip);width:44px;min-height:42px;font-size:20px;font-weight:700;cursor:pointer;color:var(--ink);touch-action:manipulation}
+.stp input{width:54px;min-height:42px;border:0;text-align:center;font-weight:800;font-size:16px;font-variant-numeric:tabular-nums;background:#fff;-moz-appearance:textfield;appearance:textfield}
+.stp input::-webkit-outer-spin-button,.stp input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.stp input::placeholder{color:var(--faint);font-weight:600}
+.cst{display:flex;flex-direction:column;gap:3px;min-width:0}
+.cst .field{position:relative}
+.cst .field::before{content:"R$";position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:12.5px;font-weight:600}
+.cst input{width:100%;min-height:42px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:8px 8px 8px 34px;font-weight:700;font-variant-numeric:tabular-nums;font-size:16px}
+.lucro{font-size:12.5px;color:var(--muted);line-height:1.3}
+.lucro strong{color:var(--ok);font-size:14px;margin-left:4px}
+.lucro strong.neg{color:var(--danger)}
+@media (min-width:861px){.lucro strong{display:block;margin-left:0}}
+.prow{display:flex;gap:12px;align-items:center}
+.prow .thumb{flex:none}
+.tot{background:var(--ground);border-radius:14px;padding:12px 14px;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+.tot strong{color:var(--ink)}
+.fp{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fp button{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:10px 12px;min-height:54px;cursor:pointer;text-align:left;font-weight:700;font-size:14px}
+.fp button small{display:block;font-weight:600;color:var(--muted);font-size:12.5px;font-variant-numeric:tabular-nums}
+.fp button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.est-vazio{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.est-vazio h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.01em}
+.est-vazio p{margin:0;color:var(--muted)}
+.sh-h3{margin:4px 0 -6px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#e-filtros .chip{white-space:nowrap}
+#e-filtros .count{color:var(--faint);font-weight:500;margin-left:3px}
+.cst input::placeholder{color:var(--faint);font-weight:500}
 </style>
 </head>
 <body>
@@ -208,10 +304,14 @@ main.wrap{padding-block:20px 120px;display:flex;flex-direction:column;gap:18px}
 
   <div id="app" hidden>
     <div class="seg views" role="group" aria-label="Área do painel">
-      <button type="button" id="v-cat" aria-pressed="true">Catálogo</button>
-      <button type="button" id="v-loja" aria-pressed="false">Dados da loja</button>
+      <button type="button" id="v-inicio" aria-pressed="false">Início<span class="alerta num" id="v-inicio-n" hidden></span></button>
+      <button type="button" id="v-est" aria-pressed="false">Estoque</button>
+      <button type="button" id="v-cat" aria-pressed="false">Catálogo</button>
+      <button type="button" id="v-loja" aria-pressed="false"><span class="lg">Dados da loja</span><span class="sm">Loja</span></button>
     </div>
-    <div id="view-cat">
+    <div id="view-inicio" hidden>
+      <p class="est-st" id="i-st" role="status" hidden></p>
+      <div id="i-box"></div>
     <section class="card acessos" aria-labelledby="ac-t">
       <div class="ac-head"><h2 id="ac-t">Visitas no site da loja</h2><a class="btn-text" href="https://chamoun.goatcounter.com" target="_blank" rel="noopener">Ver detalhes</a></div>
       <div class="ac-nums num">
@@ -222,6 +322,27 @@ main.wrap{padding-block:20px 120px;display:flex;flex-direction:column;gap:18px}
       <p class="ac-msg" id="ac-msg">Carregando…</p>
       <label class="check"><input type="checkbox" id="ac-skip"> Não contar as visitas feitas deste aparelho</label>
     </section>
+      <p class="foot">Quantidade, custo, vendas e clientes esperando ficam num lugar privado do GitHub, que só abre com a sua chave.<br>O site da loja mostra só “Esgotado” quando um produto chega a 0.</p>
+    </div>
+    <div id="view-est" hidden>
+      <p class="est-st" id="e-st" role="status" hidden></p>
+      <div id="e-pre"></div>
+      <div id="e-main" hidden>
+        <div class="tools">
+          <div class="chips" id="e-filtros" role="group" aria-label="Filtro do estoque"></div>
+          <div class="filters">
+            <div class="search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+              <label for="e-q" style="position:absolute;left:-9999px">Buscar no estoque</label>
+              <input id="e-q" type="search" placeholder="Buscar marca ou produto" autocomplete="off">
+            </div>
+          </div>
+        </div>
+        <div id="e-list" style="margin-top:16px"></div>
+        <p class="foot">Toque no nome do produto para ver o histórico e os clientes esperando.<br>“Sem contagem” = ainda não contado; não aparece como esgotado no site.</p>
+      </div>
+    </div>
+    <div id="view-cat" hidden>
     <div class="tools">
       <div class="seg" role="group" aria-label="Situação">
         <button type="button" id="tab-ativo" aria-pressed="true">No catálogo <span class="count num" id="c-ativo">0</span></button>
@@ -326,6 +447,9 @@ main.wrap{padding-block:20px 120px;display:flex;flex-direction:column;gap:18px}
       <div class="right"><button class="btn btn-line" type="button" id="ed-cancel">Cancelar</button><button class="btn btn-ink" type="button" id="ed-save">Salvar</button></div>
     </div>
   </div>
+</div>
+<div class="scrim" id="est-sheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="es-t" id="es-box"></div>
 </div>
 <datalist id="tipos"><option value="EDP"><option value="EDT"><option value="Parfum"><option value="Parfum Intense"><option value="Elixir de Parfum"><option value="Extrait de Parfum"><option value="Tradicional"></datalist>
 <datalist id="tipos-outros"><option value="Body splash"><option value="Hidratante"><option value="Kit"><option value="Óleo corporal"><option value="Sabonete"><option value="Desodorante"><option value="Creme"></datalist>
@@ -499,7 +623,7 @@ main.wrap{padding-block:20px 120px;display:flex;flex-direction:column;gap:18px}
       if (!ok) throw new Error('conflito');
       for (const [id, b64] of Object.entries(S.fotos)) S.preview[id] = 'data:image/jpeg;base64,' + b64;
       S.base = novo; S.baseCommit = commitSha; if (novoCfg) S.cfg = novoCfg; S.pend = []; S.fotos = {}; salvarPend(); listChips(); if (S.vista === 'loja') { lojaPreencher(); lojaRender(); }
-      S.publicando = false; tudo();
+      S.publicando = false; tudo(); estCache = null; esgSync();
       if (avisos.length) toast(avisos[0], 7000);
       acompanhar(commitSha);
     } catch (e) {
@@ -583,6 +707,7 @@ main.wrap{padding-block:20px 120px;display:flex;flex-direction:column;gap:18px}
     const src = fotoSrc(p);
     const thumb = el('div', { class: 'thumb' }, src ? el('img', { src, alt: '', loading: 'lazy' }) : el('span', { class: 'nofoto', text: 'sem foto' }));
     const info = el('div', { class: 'info' }, el('div', { class: 'mk', text: p.marca || '' }), el('div', { class: 'nm' }, p.nome || '', pend ? el('span', { class: 'dot', text: 'não publicado' }) : null,
+        estBadge(p.id),
         S.espCont.get(p.id) ? el('button', { type: 'button', class: 'dot esp-dot' + ({ vermelho: ' pz-v', amarelo: ' pz-a' }[S.espPior.get(p.id)] || ''), title: 'Ver na lista de espera', onclick: () => { S.esp.aba = 'aguardando'; S.esp.q = label(p); $('#esp-q').value = label(p); mostrarVista('esp'); } }, S.espCont.get(p.id) + ' na espera') : null),
       el('div', { class: 'mt', text: [p.ml ? p.ml + ' ml' : '', p.tipo].filter(Boolean).join(' · ') }));
     const np = Number(p.parcelas) || nParc();
@@ -605,7 +730,7 @@ main.wrap{padding-block:20px 120px;display:flex;flex-direction:column;gap:18px}
       el('button', { type: 'button', class: 'btn-text', onclick: () => { addPend({ op: 'upd', id: p.id, campos: { status: p.status === 'arquivado' ? 'ativo' : 'arquivado' } }); const ne = S.espCont.get(p.id); toast(p.status === 'arquivado' ? label(p) + ' volta ao catálogo ao publicar.' + (ne ? ' ' + (ne === 1 ? '1 cliente está' : ne + ' clientes estão') + ' na lista de espera dele.' : '') : label(p) + ' sai do catálogo ao publicar (fica em “Inativos”).'); } }, p.status === 'arquivado' ? 'Voltar ao catálogo' : 'Tirar'));
     return el('article', { class: 'row' + (pend ? ' pend' : '') }, thumb, info, el('div', { class: 'pgroup' }, field('vista', 'À vista'), field('parcelado', 'A prazo'), inst), acts);
   }
-  function tudo() { render(); renderBar(); renderHeader(); }
+  function tudo() { if (S.vista === 'cat') render(); else if (S.vista === 'inicio' || S.vista === 'est') estTudo(); renderBar(); renderHeader(); }
 
   /* ---------- editor ---------- */
   function fillSecoes(sel, val) { sel.replaceChildren(...secoes().map((s) => el('option', { value: s, selected: s === val }, s))); }
@@ -805,12 +930,555 @@ main.wrap{padding-block:20px 120px;display:flex;flex-direction:column;gap:18px}
     $('#ed-perfil').hidden = !perf;
     if (trocou && !S.editing) { const m = $('#f-ml'); if (!perf && m.value === '100') m.value = ''; if (perf && !m.value) m.value = '100'; }
   }
-  const K_ABA = 'chamoun-loja-painel-aba';
+  const K_ABA = 'chamoun-loja-painel-aba2', VISTAS = ['inicio', 'est', 'cat', 'loja'];
   function mostrarVista(v) {
-    S.vista = v === 'loja' ? 'loja' : 'cat'; try { localStorage.setItem(K_ABA, S.vista); } catch {}
-    $('#view-cat').hidden = S.vista !== 'cat'; $('#view-loja').hidden = S.vista !== 'loja';
-    $('#v-cat').setAttribute('aria-pressed', String(S.vista === 'cat')); $('#v-loja').setAttribute('aria-pressed', String(S.vista === 'loja'));
+    S.vista = VISTAS.includes(v) ? v : 'inicio'; try { localStorage.setItem(K_ABA, S.vista); } catch {}
+    for (const k of VISTAS) { $('#view-' + k).hidden = S.vista !== k; $('#v-' + k).setAttribute('aria-pressed', String(S.vista === k)); }
     if (S.vista === 'loja') { lojaPreencher(); lojaRender(); }
+    if (S.vista === 'inicio') inicioRender(); else if (S.vista === 'est') estRender(); else if (S.vista === 'cat') render();
+    estStatus();
+  }
+
+  /* ---------- estoque, custo e lucro ----------
+     Quantidade, custo, vendas e clientes esperando ficam em estoque.json num repositório PRIVADO
+     (chamounperfumes/estoque-loja). Tudo é salvo na hora, sem passar pelo "Publicar no site";
+     sem internet, fica guardado neste aparelho e vai assim que der.
+     O site público recebe só loja/dados/esgotados.json: os produtos com 0 no estoque (nunca quantidades,
+     custos ou clientes). Produto "sem contagem" (nunca contado) não aparece como esgotado. */
+  const EST_DONO = 'chamounperfumes', EST_NOME = 'estoque-loja', EST_ARQ = 'estoque.json', ESG = 'loja/dados/esgotados.json';
+  const EST_API = 'https://api.github.com/repos/' + EST_DONO + '/' + EST_NOME;
+  const K_EST_PEND = 'chamoun-loja-estoque-pendentes';
+  const estVazio = () => ({ versao: 1, itens: {}, movimentos: [], espera: [] });
+  S.est = { estado: 'nada', base: estVazio(), sha: '', pend: [], enviando: false, erro: '', msg: '', filtro: 'todos', q: '', mes: '', ver: 25 };
+  S.esgPub = null; S.esgSha = ''; S.esgErro = '';
+  const deB64 = (s) => new TextDecoder().decode(Uint8Array.from(atob(String(s).replace(/\s/g, '')), (c) => c.charCodeAt(0)));
+  const soDigitos = (s) => String(s || '').replace(/\D/g, '');
+  function waNumero(tel) {
+    const t = String(tel || '').trim(); let d = soDigitos(t);
+    if (t.startsWith('+')) return d.length >= 8 && d.length <= 15 ? d : '';
+    d = d.replace(/^0+/, ''); if (d.length === 10 || d.length === 11) d = '55' + d;
+    return /^55\d{10,11}$/.test(d) ? d : '';
+  }
+  function telBonito(tel) {
+    const t = String(tel || '').trim(); if (t.startsWith('+') && !t.startsWith('+55')) return t;
+    let d = soDigitos(t).replace(/^0+/, ''); if (d.length >= 12 && d.startsWith('55')) d = d.slice(2);
+    if (d.length === 11) return '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
+    if (d.length === 10) return '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6);
+    return t;
+  }
+  // Datas sempre no fuso de São Paulo
+  function diaSP(d) { const o = {}; for (const x of new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date(d))) o[x.type] = x.value; return o.year + '-' + o.month + '-' + o.day; }
+  const hojeSP = () => diaSP(Date.now());
+  const mesDe = (iso) => diaSP(iso).slice(0, 7);
+  function nomeMes(m) { const [a, mm] = m.split('-').map(Number); const s = new Date(Date.UTC(a, mm - 1, 15)).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric', timeZone: 'UTC' }); return s.charAt(0).toUpperCase() + s.slice(1); }
+  function mesMais(m, n) { const [a, mm] = m.split('-').map(Number); return new Date(Date.UTC(a, mm - 1 + n, 15)).toISOString().slice(0, 7); }
+  const dataCurta = (iso) => { const [a, m, d] = diaSP(iso).split('-'); return d + '/' + m + (a === hojeSP().slice(0, 4) ? '' : '/' + a.slice(2)); };
+  const primeiroNome = (s) => String(s || '').trim().split(/\s+/)[0] || '';
+  const reais = (v) => 'R$ ' + money(v);
+  const temCusto = (x) => x && x.custo !== null && x.custo !== undefined && isFinite(x.custo);
+  function estErro(e) {
+    if (e && e.status === 401) return 'A chave de acesso não funcionou (pode ter vencido).';
+    if (e && e.status === 403) return 'O GitHub recusou agora (permissão ou limite de uso).';
+    if (e && !e.status) return 'Sem internet agora.';
+    return 'Não consegui falar com o GitHub.';
+  }
+
+  /* leitura e criação do lugar privado */
+  function estNormal(o) {
+    const E = estVazio(); if (!o || typeof o !== 'object') return E;
+    const num = (v) => (typeof v === 'number' && isFinite(v) ? v : null);
+    if (o.itens && typeof o.itens === 'object') for (const [id, x] of Object.entries(o.itens)) if (x && typeof x === 'object') E.itens[id] = { ...x, qtd: num(x.qtd), custo: num(x.custo) };
+    if (Array.isArray(o.movimentos)) E.movimentos = o.movimentos.filter((m) => m && m.id && m.produto && m.em);
+    if (Array.isArray(o.espera)) E.espera = o.espera.filter((x) => x && x.id && x.produto);
+    return E;
+  }
+  async function estLer() {
+    try {
+      const f = await gh(EST_API + '/contents/' + EST_ARQ);
+      const txt = f.encoding === 'base64' && f.content ? deB64(f.content) : await gh(EST_API + '/git/blobs/' + f.sha, { headers: { Accept: 'application/vnd.github.raw' } });
+      S.est.base = estNormal(typeof txt === 'string' ? JSON.parse(txt) : txt); S.est.sha = f.sha;
+    } catch (e) { if (e.status !== 404) throw e; S.est.base = estVazio(); S.est.sha = ''; }   // ainda sem nada salvo
+    estCache = null;
+  }
+  async function estCarregar() {
+    S.est.estado = 'carregando'; estTudo();
+    try {
+      let repo = null;
+      try { repo = await gh(EST_API); } catch (e) { if (e.status !== 404) throw e; }
+      if (!repo) S.est.estado = await estSemRepo();
+      else if (!repo.private) S.est.estado = 'publico';
+      else { await estLer(); estLerPend(); S.est.estado = 'ok'; if (S.est.pend.length) estAgendar(200); else esgSync(); }
+    } catch (e) { S.est.estado = 'erro'; S.est.msg = estErro(e); clearTimeout(estErroT); estErroT = setTimeout(estDeNovo, 20000); }
+    estCache = null; estTudo();
+  }
+  // Abriu sem internet: tenta de novo sozinho (a cada 20 s, quando a internet volta e quando o app volta para a tela).
+  let estErroT = null;
+  function estDeNovo() { if (S.est.estado === 'erro' && S.chave) estCarregar(); }
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { estDeNovo(); if (S.est.pend.length && !S.est.enviando) estAgendar(500); } });
+  // O repositório não apareceu: ou ainda não existe, ou a chave não enxerga repositórios privados.
+  async function estSemRepo() {
+    try {
+      const r = await fetch('https://api.github.com/user', { cache: 'no-store', headers: { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + S.chave } });
+      const esc = r.headers.get('x-oauth-scopes');
+      S.est.escopoOk = esc === null ? null : esc.split(',').map((s) => s.trim()).includes('repo');
+      if (S.est.escopoOk === false) return 'sem-escopo';
+      return r.ok ? 'criar' : 'erro';
+    } catch { return 'erro'; }
+  }
+  async function estCriar() {
+    S.est.estado = 'carregando'; estTudo();
+    try {
+      // chamounperfumes é uma ORGANIZAÇÃO: cria o repositório dentro dela (ou na própria conta, se a chave for dela).
+      const u = await gh('https://api.github.com/user');
+      const url = String(u.login || '').toLowerCase() === EST_DONO ? 'https://api.github.com/user/repos' : 'https://api.github.com/orgs/' + EST_DONO + '/repos';
+      const r = await gh(url, { method: 'POST', body: JSON.stringify({ name: EST_NOME, private: true, auto_init: true, description: 'Estoque, custos e vendas da loja física Chamoun (privado). Usado pelo painel da loja.', has_issues: false, has_projects: false, has_wiki: false }) });
+      if (!r.private) { S.est.estado = 'publico'; estTudo(); return; }
+      S.est.base = estVazio(); S.est.sha = ''; estLerPend(); S.est.estado = 'ok'; estCache = null;
+      toast('Estoque criado. Ele é privado: só abre com a sua chave. Comece colocando a quantidade de cada produto.', 6500);
+      if (S.est.pend.length) estAgendar(200);
+    } catch (e) {
+      if (e.status === 422) {   // já existe: se esta chave enxerga, é só carregar; se não, falta acesso
+        try { await gh(EST_API); return estCarregar(); } catch { S.est.estado = 'sem-acesso'; estTudo(); return; }
+      }
+      S.est.estado = (e.status === 403 || e.status === 404) ? (S.est.escopoOk ? 'sem-acesso' : 'sem-escopo') : 'erro'; S.est.msg = estErro(e);
+    }
+    estTudo();
+  }
+
+  /* alterações: aplicadas na hora na tela e enviadas em seguida (de novo por cima, se outro aparelho salvou antes) */
+  function estGuardarPend() { try { localStorage.setItem(K_EST_PEND, JSON.stringify(S.est.pend.map(({ _env, ...o }) => o))); } catch {} }
+  function estLerPend() { try { const a = JSON.parse(localStorage.getItem(K_EST_PEND) || '[]'); if (Array.isArray(a)) S.est.pend = a.filter((o) => o && o.op); } catch {} }
+  function estAplicar(base, ops) {
+    const E = { versao: 1, itens: { ...base.itens }, movimentos: base.movimentos.slice(), espera: base.espera.slice() };
+    const ja = new Set(E.movimentos.map((m) => m.id));
+    const it = (id) => (E.itens[id] = { qtd: null, custo: null, ...(E.itens[id] || {}) });
+    for (const o of ops) {
+      if (o.op === 'qtd') {
+        const x = it(o.id); const antes = x.qtd ?? null; const depois = o.qtd ?? null;
+        if (antes === depois || ja.has(o.mid)) continue;
+        x.qtd = depois; ja.add(o.mid);
+        E.movimentos.push({ id: o.mid, em: o.em, tipo: 'ajuste', produto: o.id, nome: o.nome, antes, depois });
+      } else if (o.op === 'custo') {
+        it(o.id).custo = o.custo ?? null;
+      } else if (o.op === 'venda' || o.op === 'entrada') {
+        if (ja.has(o.mid)) continue; ja.add(o.mid);
+        const x = it(o.id); const antes = x.qtd ?? null;
+        if (o.op === 'venda') x.qtd = antes === null ? null : Math.max(0, antes - o.qtd);
+        else { x.qtd = (antes ?? 0) + o.qtd; if (o.custo !== undefined && o.custo !== null) x.custo = o.custo; }
+        const m = { id: o.mid, em: o.em, tipo: o.op, produto: o.id, nome: o.nome, qtd: o.qtd, custo: temCusto(x) ? x.custo : null, antes, depois: x.qtd };
+        if (o.op === 'venda') { m.valor = o.valor; m.forma = o.forma; }
+        E.movimentos.push(m);
+      } else if (o.op === 'desfazer') {
+        const k = E.movimentos.findIndex((m) => m.id === o.ref); if (k < 0 || E.movimentos[k].desfeita_em) continue;
+        const m = E.movimentos[k]; E.movimentos[k] = { ...m, desfeita_em: o.em };
+        const x = it(m.produto);
+        if (m.tipo === 'venda' && x.qtd !== null) x.qtd += m.qtd;
+        else if (m.tipo === 'entrada' && x.qtd !== null) x.qtd = (m.antes === null && x.qtd === m.depois) ? null : Math.max(0, x.qtd - m.qtd);
+      } else if (o.op === 'esp-add') { if (!E.espera.some((x) => x.id === o.doc.id)) E.espera.push({ ...o.doc }); }
+      else if (o.op === 'esp-upd') E.espera = E.espera.map((x) => (x.id === o.eid ? { ...x, ...o.campos } : x));
+      else if (o.op === 'esp-del') E.espera = E.espera.filter((x) => x.id !== o.eid);
+    }
+    for (const [id, x] of Object.entries(E.itens)) if (x.qtd === null && x.custo === null && Object.keys(x).length <= 2) delete E.itens[id];
+    return E;
+  }
+  let estCache = null;
+  const estAtual = () => estCache || (estCache = estAplicar(S.est.base, S.est.pend));
+  const estQtd = (id) => { const x = estAtual().itens[id]; return x ? x.qtd ?? null : null; };
+  function estAdd(op, quieto) {
+    op.mid = op.mid || 'm' + Date.now().toString(36) + hex(3); op.em = op.em || nowISO();
+    const k = S.est.pend.length - 1, ult = S.est.pend[k];
+    // + e − seguidos no mesmo produto viram uma alteração só
+    if (ult && !ult._env && (op.op === 'qtd' || op.op === 'custo') && ult.op === op.op && ult.id === op.id) S.est.pend[k] = op.op === 'qtd' ? { ...ult, qtd: op.qtd } : { ...ult, custo: op.custo };
+    else S.est.pend.push(op);
+    estGuardarPend(); estCache = null;
+    if (quieto) estStatus(); else estTudo();
+    estAgendar(op.op === 'qtd' || op.op === 'custo' ? 1500 : 300);
+  }
+  function estResumo(ops) {
+    const c = {}; for (const o of ops) c[o.op] = (c[o.op] || 0) + 1;
+    const nomes = { venda: ['venda', 'vendas'], entrada: ['chegada', 'chegadas'], qtd: ['contagem', 'contagens'], custo: ['custo', 'custos'], desfazer: ['desfeito', 'desfeitos'], 'esp-add': ['cliente esperando', 'clientes esperando'], 'esp-upd': ['cliente avisado', 'clientes avisados'], 'esp-del': ['cliente removido', 'clientes removidos'] };
+    return Object.entries(c).map(([k, n]) => n + ' ' + (nomes[k] ? nomes[k][n === 1 ? 0 : 1] : k)).join(', ');
+  }
+  let estT = null;
+  function estAgendar(ms) { clearTimeout(estT); estT = setTimeout(estEnviar, ms); }
+  async function estEnviar() {
+    if (S.est.enviando || !S.est.pend.length || S.est.estado !== 'ok') return;
+    S.est.enviando = true; estStatus();
+    const lote = S.est.pend.slice(); lote.forEach((o) => { o._env = true; });
+    let ok = false;
+    try {
+      for (let t = 0; t < 4 && !ok; t++) {
+        const novo = estAplicar(S.est.base, lote);
+        try {
+          const r = await gh(EST_API + '/contents/' + EST_ARQ, { method: 'PUT', body: JSON.stringify({ message: 'Estoque: ' + estResumo(lote), content: b64utf8(JSON.stringify(novo, null, 1) + '\n'), ...(S.est.sha ? { sha: S.est.sha } : {}) }) });
+          S.est.sha = r.content.sha; S.est.base = novo; ok = true;
+        } catch (e) { if (e.status !== 409 && e.status !== 422) throw e; await estLer(); }
+      }
+      if (!ok) throw new Error('conflito');
+      S.est.pend = S.est.pend.filter((o) => !lote.includes(o)); S.est.erro = '';
+    } catch (e) {
+      S.est.erro = e && e.message === 'conflito' ? 'Outro aparelho estava salvando ao mesmo tempo.' : estErro(e);
+      estAgendar(e && e.status === 401 ? 600000 : 15000);
+    } finally {
+      lote.forEach((o) => { delete o._env; }); S.est.enviando = false; estGuardarPend(); estCache = null; estTudo();
+      if (ok) { if (S.est.pend.length) estAgendar(300); esgSync(); }
+    }
+  }
+  window.addEventListener('online', () => { if (S.est.estado === 'erro') estDeNovo(); else if (S.est.pend.length) estAgendar(500); else if (S.esgErro) esgSync(); });
+
+  /* "Esgotado" no site: só os ids com 0 (do que já está salvo), em loja/dados/esgotados.json */
+  function esgCalc() { const ids = new Set(S.base.map((p) => p.id)); const E = S.est.base; return Object.keys(E.itens).filter((id) => E.itens[id].qtd === 0 && ids.has(id)).sort(); }
+  async function esgLer() {
+    try { const f = await gh('/contents/' + ESG + '?ref=' + BRANCH); S.esgSha = f.sha; const o = JSON.parse(deB64(f.content)); S.esgPub = (Array.isArray(o.ids) ? o.ids : []).map(String).sort(); }
+    catch (e) { if (e.status !== 404) throw e; S.esgSha = ''; S.esgPub = []; }
+  }
+  let esgT = null, esgOcupado = false;
+  async function esgSync() {
+    if (S.est.estado !== 'ok' || esgOcupado) return;
+    esgOcupado = true; clearTimeout(esgT);
+    try {
+      if (S.esgPub === null) await esgLer();
+      for (let t = 0; t < 5; t++) {
+        const quer = esgCalc();
+        if (JSON.stringify(quer) === JSON.stringify(S.esgPub)) break;
+        try {
+          const r = await gh('/contents/' + ESG, { method: 'PUT', body: JSON.stringify({ message: 'Loja: esgotados no site (' + quer.length + ')', content: b64utf8(JSON.stringify({ ids: quer }, null, 1) + '\n'), branch: BRANCH, ...(S.esgSha ? { sha: S.esgSha } : {}) }) });
+          S.esgSha = r.content.sha; S.esgPub = quer;
+        } catch (e) { if (e.status !== 409 && e.status !== 422) throw e; await esgLer(); }
+      }
+      S.esgErro = '';
+    } catch (e) { S.esgErro = estErro(e); esgT = setTimeout(esgSync, 20000); }
+    finally { esgOcupado = false; estStatus(); }
+  }
+
+  /* ---------- telas do estoque ---------- */
+  function estTudo() { estStatus(); if (S.vista === 'inicio') inicioRender(); else if (S.vista === 'est') estRender(); else if (S.vista === 'cat') render(); }
+  const estParaAvisar = () => (S.est.estado === 'ok' ? estAtual().espera.filter((x) => !x.avisado_em && (estQtd(x.produto) ?? 0) > 0) : []);
+  function estStatus() {
+    for (const s of ['#i-st', '#e-st']) {
+      const p = $(s); if (!p) continue;
+      if (S.est.estado !== 'ok') { p.hidden = true; continue; }
+      p.hidden = false; p.className = 'est-st';
+      const n = S.est.pend.length;
+      if (n && S.est.erro && !S.est.enviando) { p.classList.add('er'); p.textContent = (n === 1 ? '1 alteração guardada' : n + ' alterações guardadas') + ' neste aparelho. ' + S.est.erro + ' Tento de novo sozinho.'; }
+      else if (n || S.est.enviando) { p.classList.add('sv'); p.textContent = 'Salvando…'; }
+      else if (S.esgErro) { p.classList.add('er'); p.textContent = 'Estoque salvo, mas o “Esgotado” do site ainda não atualizou. ' + S.esgErro + ' Tento de novo sozinho.'; }
+      else p.textContent = 'Tudo salvo.';
+    }
+    const n = estParaAvisar().length; const b = $('#v-inicio-n'); if (b) { b.hidden = !n; b.textContent = String(n); }
+  }
+  function estAvisoEstado() {
+    const st = S.est.estado;
+    if (st === 'nada' || st === 'carregando') return el('div', { class: 'notice' }, 'Carregando o estoque…');
+    if (st === 'criar') return el('section', { class: 'card est-vazio' }, el('h2', { text: 'Começar o controle de estoque' }),
+      el('p', { text: 'A quantidade de cada produto, o custo, as vendas, o lucro e os clientes esperando ficam num lugar privado do GitHub (chamounperfumes/estoque-loja), que só abre com a sua chave.' }),
+      el('p', { text: 'O site da loja mostra só “Esgotado” quando um produto chega a 0. Quantidades, custos e clientes nunca aparecem lá.' }),
+      el('button', { type: 'button', class: 'btn btn-ink', onclick: estCriar }, 'Começar estoque'));
+    const msg = {
+      'sem-escopo': 'A chave de acesso não tem a permissão “repo”, que o estoque precisa para ficar num lugar privado. No GitHub, crie uma chave nova com “repo” marcado e entre de novo com ela.',
+      'sem-acesso': 'O estoque já existe (chamounperfumes/estoque-loja), mas esta chave não tem acesso a ele. Entre com a chave do dono da loja.',
+      publico: 'O repositório chamounperfumes/estoque-loja está público. Para proteger custos e telefones de clientes, o painel não grava nele. No GitHub, deixe ele privado (Settings → Change visibility) e abra o painel de novo.',
+      erro: 'Não consegui abrir o estoque. ' + (S.est.msg || '') + ' Confira a internet e tente de novo.',
+    }[st] || '';
+    return el('section', { class: 'card est-vazio' }, el('h2', { text: 'Estoque' }), el('p', { text: msg }),
+      st === 'erro' ? el('button', { type: 'button', class: 'btn btn-line', onclick: estCarregar }, 'Tentar de novo') : null);
+  }
+  const kpi = (b, s) => el('div', {}, el('b', { text: b }), el('span', { text: s }));
+  const byIdAtual = () => new Map(atual().map((p) => [p.id, p]));
+  function irPara(acao) {
+    mostrarVista('est'); S.est.filtro = 'todos'; estRender();
+    const q = $('#e-q'); q.focus(); q.select();
+    toast(acao === 'venda' ? 'Busque o produto e toque em “Vendeu”.' : 'Busque o produto e toque em “Chegou”.');
+  }
+  function filtrarEstoque(f) { S.est.filtro = f; S.est.q = ''; $('#e-q').value = ''; mostrarVista('est'); window.scrollTo({ top: 0 }); }
+
+  function inicioRender() {
+    const box = $('#i-box'); if (!box) return;
+    box.replaceChildren();
+    if (S.est.estado !== 'ok') { box.append(estAvisoEstado()); return; }
+    const E = estAtual(); const hoje = hojeSP().slice(0, 7); const mes = S.est.mes || hoje; const ids = byIdAtual();
+    box.append(el('div', { class: 'qa' },
+      el('button', { type: 'button', class: 'btn btn-ink', onclick: () => irPara('venda') }, 'Registrar venda'),
+      el('button', { type: 'button', class: 'btn btn-line', onclick: () => irPara('entrada') }, 'Chegou mercadoria')));
+    // clientes para avisar (o que chegou primeiro)
+    const esp = E.espera.filter((x) => !x.avisado_em).map((x) => ({ x, q: estQtd(x.produto) })).sort((a, b) => ((b.q || 0) > 0) - ((a.q || 0) > 0) || String(a.x.criado_em).localeCompare(String(b.x.criado_em)));
+    if (esp.length) {
+      const nCh = esp.filter((r) => (r.q || 0) > 0).length;
+      box.append(el('section', { class: 'card' }, el('div', { class: 'kp-h' }, el('h2', { text: 'Clientes esperando' }), el('span', { class: 'small num', text: esp.length + (nCh ? ' · ' + nCh + (nCh === 1 ? ' já chegou' : ' já chegaram') : '') })),
+        el('p', { class: 'hint', style: 'margin:4px 0 6px', text: nCh ? 'Quando o produto chega, aparece o botão para avisar no WhatsApp.' : 'Assim que você registrar a chegada do produto, aparece o botão para avisar no WhatsApp.' }),
+        el('div', { class: 'mv' }, esp.map((r) => espRow(r.x, ids.get(r.x.produto), true)))));
+    }
+    // lucro do mês
+    const vs = E.movimentos.filter((m) => m.tipo === 'venda' && !m.desfeita_em && mesDe(m.em) === mes);
+    let vendido = 0, custo = 0, lucro = 0, semCusto = 0, pecas = 0;
+    for (const m of vs) { const tot = m.valor * m.qtd; vendido += tot; pecas += m.qtd; if (temCusto(m)) { custo += m.custo * m.qtd; lucro += tot - m.custo * m.qtd; } else semCusto++; }
+    box.append(el('section', { class: 'card' },
+      el('div', { class: 'kp-h' }, el('h2', { text: 'Lucro do mês' }),
+        el('div', { class: 'mes' }, el('button', { type: 'button', class: 'btn-text', 'aria-label': 'Mês anterior', onclick: () => { S.est.mes = mesMais(mes, -1); S.est.ver = 25; inicioRender(); } }, '‹'),
+          el('span', { class: 'num', text: nomeMes(mes) }),
+          el('button', { type: 'button', class: 'btn-text', 'aria-label': 'Próximo mês', disabled: mes >= hoje, onclick: () => { S.est.mes = mesMais(mes, 1); S.est.ver = 25; inicioRender(); } }, '›'))),
+      el('div', { class: 'big-n num' + (lucro < 0 ? ' neg' : ''), text: reais(lucro) }),
+      el('div', { class: 'kpis num' }, kpi(reais(vendido), 'vendido'), kpi(reais(custo), 'custo do que vendeu'), kpi(String(pecas), pecas === 1 ? 'peça vendida' : 'peças vendidas')),
+      el('p', { class: 'hint', text: !vs.length ? 'Nenhuma venda registrada neste mês.' : (semCusto ? (semCusto === 1 ? '1 venda está sem custo cadastrado; o lucro dela não entrou na conta. ' : semCusto + ' vendas estão sem custo cadastrado; o lucro delas não entrou na conta. ') : '') + 'Lucro = valor vendido menos o custo. Taxa de cartão não entra na conta.' })));
+    // estoque agora
+    const ativos = atual().filter((p) => (p.status || 'ativo') === 'ativo');
+    let pc = 0, vC = 0, vV = 0, nEsg = 0, nSc = 0, nScu = 0;
+    for (const p of ativos) {
+      const x = E.itens[p.id]; const q = x ? x.qtd ?? null : null;
+      if (!temCusto(x)) nScu++;
+      if (q === null) { nSc++; continue; }
+      if (q === 0) nEsg++;
+      pc += q; vV += q * Number(p.vista || 0); if (temCusto(x)) vC += q * x.custo;
+    }
+    const lk = (n, txt, f, rd) => el('button', { type: 'button', class: 'lk' + (rd && n ? ' rd' : ''), onclick: () => filtrarEstoque(f) }, el('b', { class: 'num', text: String(n) }), ' ' + txt);
+    box.append(el('section', { class: 'card' }, el('div', { class: 'kp-h' }, el('h2', { text: 'Estoque agora' })),
+      el('div', { class: 'kpis num' }, kpi(String(pc), pc === 1 ? 'peça na loja' : 'peças na loja'), kpi(reais(vC), 'valor de custo'), kpi(reais(vV), 'valor à vista')),
+      el('div', { class: 'links' }, lk(nEsg, nEsg === 1 ? 'esgotado' : 'esgotados', 'esg', true), lk(nSc, 'sem contagem', 'sc'), lk(nScu, 'sem custo', 'scu')),
+      nSc === ativos.length ? el('p', { class: 'hint', text: 'Para começar, vá em Estoque e coloque quanto tem de cada produto e o custo. Produto sem contagem não aparece como esgotado no site.' })
+        : nScu ? el('p', { class: 'hint', text: 'O valor de custo só soma os produtos que têm custo cadastrado.' }) : null));
+    // movimentos do mês
+    const ms = E.movimentos.filter((m) => (m.tipo === 'venda' || m.tipo === 'entrada') && !m.desfeita_em && mesDe(m.em) === mes).sort((a, b) => String(b.em).localeCompare(String(a.em)));
+    const lista = el('div', { class: 'mv' }, ms.slice(0, S.est.ver).map((m) => mvRow(m, ids)));
+    box.append(el('section', { class: 'card' }, el('div', { class: 'kp-h' }, el('h2', { text: 'Vendas e chegadas do mês' }), el('span', { class: 'small num', text: ms.length ? String(ms.length) : '' })),
+      ms.length ? lista : el('p', { class: 'hint', text: 'Nada registrado em ' + nomeMes(mes).toLowerCase() + '.' }),
+      ms.length > S.est.ver ? el('button', { type: 'button', class: 'btn btn-line', style: 'margin-top:10px', onclick: () => { S.est.ver += 50; inicioRender(); } }, 'Mostrar mais') : null));
+  }
+  function mvRow(m, ids) {
+    const p = (ids || byIdAtual()).get(m.produto); const nome = p ? label(p) : (m.nome || 'Produto');
+    const r = el('div', { class: 'mv-r' });
+    if (m.tipo === 'ajuste') {
+      r.append(el('div', {}, el('div', { class: 't', text: nome }), el('div', { class: 'd num', text: dataCurta(m.em) + ' · Contagem: ' + (m.antes ?? '–') + ' → ' + (m.depois ?? 'sem contagem') })), el('div', { class: 'v' }));
+      return r;
+    }
+    const venda = m.tipo === 'venda';
+    const forma = m.forma === 'prazo' ? 'a prazo' : 'à vista';
+    r.append(el('div', {}, el('div', { class: 't', text: nome }), el('div', { class: 'd num', text: dataCurta(m.em) + ' · ' + (venda ? (m.qtd > 1 ? m.qtd + ' peças ' : '') + forma : (m.qtd === 1 ? 'chegou 1' : 'chegaram ' + m.qtd)) })));
+    const v = el('div', { class: 'v num' });
+    if (venda) {
+      v.append(reais(m.valor * m.qtd));
+      if (temCusto(m)) { const l = (m.valor - m.custo) * m.qtd; v.append(el('small', { class: l < 0 ? 'neg' : '', text: 'lucro ' + reais(l) })); }
+      else v.append(el('small', { class: 'mu', text: 'sem custo' }));
+    } else { v.append(temCusto(m) ? reais(m.custo * m.qtd) : '—'); v.append(el('small', { class: 'mu', text: 'custo' })); }
+    r.append(v);
+    const ac = el('div', { class: 'ac' });
+    const pedir = () => ac.replaceChildren(el('span', { class: 'small', text: venda ? 'Desfazer esta venda? A peça volta para o estoque.' : 'Desfazer esta chegada? As peças saem do estoque.' }),
+      el('button', { type: 'button', class: 'btn btn-line btn-sm', onclick: () => ac.replaceChildren(btn) }, 'Não'),
+      el('button', { type: 'button', class: 'btn btn-danger btn-sm', onclick: () => { estAdd({ op: 'desfazer', ref: m.id }); toast(venda ? 'Venda desfeita. A peça voltou para o estoque.' : 'Chegada desfeita.'); estReabrir(); } }, 'Desfazer'));
+    const btn = el('button', { type: 'button', class: 'btn-text', onclick: pedir }, 'Desfazer');
+    ac.append(btn); r.append(ac);
+    return r;
+  }
+  function espRow(x, p, comProduto) {
+    const nomeP = p ? label(p) : (x.nome || 'produto');
+    const q = estQtd(x.produto); const chegou = (q ?? 0) > 0;
+    const pn = primeiroNome(x.cliente);
+    const msg = chegou ? 'Opa' + (pn ? ', ' + pn : '') + '! O ' + nomeP + ' que você pediu chegou aqui na loja. Quer que eu separe pra você?'
+      : 'Opa' + (pn ? ', ' + pn : '') + '! Anotei aqui: te aviso assim que o ' + nomeP + ' chegar na loja.';
+    const wa = waNumero(x.telefone);
+    const t = el('div', {},
+      el('div', { class: 't' }, comProduto ? nomeP : (x.cliente || 'Cliente'), comProduto ? el('span', { class: 'bd ' + (chegou ? 'bd-ok' : q === 0 ? 'bd-esg' : 'bd-sc'), text: chegou ? 'Chegou' : q === 0 ? 'Esgotado' : 'Sem contagem' }) : null),
+      el('div', { class: 'd num', text: [comProduto ? x.cliente : '', telBonito(x.telefone), 'desde ' + dataCurta(x.criado_em)].filter(Boolean).join(' · ') }));
+    const ac = el('div', { class: 'ac' },
+      wa ? el('a', { class: 'btn ' + (chegou ? 'btn-ink' : 'btn-line') + ' btn-sm', href: 'https://wa.me/' + wa + '?text=' + encodeURIComponent(msg), target: '_blank', rel: 'noopener' }, chegou ? 'Avisar no WhatsApp' : 'WhatsApp') : el('span', { class: 'small', text: 'telefone inválido' }),
+      el('button', { type: 'button', class: 'btn-text', onclick: () => { estAdd({ op: 'esp-upd', eid: x.id, campos: { avisado_em: nowISO() } }); toast((x.cliente || 'Cliente') + ' saiu da espera (avisado).'); estReabrir(); } }, 'Já avisei'),
+      comProduto ? null : el('button', { type: 'button', class: 'btn-text', onclick: () => { estAdd({ op: 'esp-del', eid: x.id }); toast((x.cliente || 'Cliente') + ' removido da espera.'); estReabrir(); } }, 'Remover'));
+    return el('div', { class: 'esp-r' }, t, ac);
+  }
+
+  function estRender() {
+    const pre = $('#e-pre'), main = $('#e-main'); if (!pre) return;
+    if (S.est.estado !== 'ok') { pre.replaceChildren(estAvisoEstado()); main.hidden = true; return; }
+    pre.replaceChildren(); main.hidden = false;
+    const list = $('#e-list'); const a = document.activeElement;
+    if (a && list.contains(a) && a.tagName === 'INPUT') { S.est.renderDepois = true; return; }
+    S.est.renderDepois = false;
+    const E = estAtual(); const todos = atual().filter((p) => (p.status || 'ativo') === 'ativo');
+    const st = (p) => { const x = E.itens[p.id]; const q = x ? x.qtd ?? null : null; return q === null ? 'sc' : q === 0 ? 'esg' : 'ok'; };
+    const cont = { todos: todos.length, esg: 0, sc: 0, scu: 0 };
+    for (const p of todos) { const s = st(p); if (s !== 'ok') cont[s]++; if (!temCusto(E.itens[p.id])) cont.scu++; }
+    $('#e-filtros').replaceChildren(...[['todos', 'Todos'], ['esg', 'Esgotados'], ['sc', 'Sem contagem'], ['scu', 'Sem custo']].map(([f, t]) =>
+      el('button', { type: 'button', class: 'chip', 'aria-pressed': String(S.est.filtro === f), onclick: () => { S.est.filtro = f; estRender(); } }, t, el('span', { class: 'count num', text: String(cont[f]) }))));
+    const q = norm(S.est.q).split(/\s+/).filter(Boolean);
+    const itens = ordenar(todos.filter((p) => (S.est.filtro === 'todos' || (S.est.filtro === 'scu' ? !temCusto(E.itens[p.id]) : st(p) === S.est.filtro))
+      && q.every((w) => norm([p.marca, p.nome, p.tipo, p.ml + 'ml', p.secao].join(' ')).includes(w))));
+    list.replaceChildren();
+    if (!itens.length) {
+      list.append(el('div', { class: 'notice' }, S.est.q ? 'Nada encontrado para “' + S.est.q + '”.' : { esg: 'Nenhum produto esgotado.', sc: 'Todos os produtos já têm contagem.', scu: 'Todos os produtos já têm custo.' }[S.est.filtro] || 'Nenhum produto no catálogo.'));
+      return;
+    }
+    const grupos = new Map(); for (const p of itens) { if (!grupos.has(p.secao)) grupos.set(p.secao, []); grupos.get(p.secao).push(p); }
+    for (const [sec, ps] of grupos) {
+      list.append(el('div', { class: 'section-head' }, el('h2', { text: sec || 'Sem seção' }), el('span', { class: 'num', text: ps.length + unid(sec, ps.length) })));
+      list.append(el('div', { class: 'rows' }, ps.map((p) => estRow(p, E))));
+    }
+  }
+  function estLinha(id, ctl) {
+    const velho = document.querySelector('#e-list [data-row="' + CSS.escape(id) + '"]'); const p = atual().find((x) => x.id === id);
+    if (!velho || !p) return;
+    const novo = estRow(p, estAtual()); velho.replaceWith(novo);
+    if (ctl) { const b = novo.querySelector('[data-ctl="' + ctl + '"]'); if (b) b.focus({ preventScroll: true }); }
+  }
+  function miniFoto(p) { const src = fotoSrc(p); return el('div', { class: 'thumb' }, src ? el('img', { src, alt: '', loading: 'lazy' }) : el('span', { class: 'nofoto', text: 'sem foto' })); }
+  function estRow(p, E) {
+    const x = E.itens[p.id] || {}; const q = x.qtd ?? null; const custo = temCusto(x) ? x.custo : null;
+    const espN = E.espera.filter((e) => e.produto === p.id && !e.avisado_em).length;
+    const info = el('div', { class: 'info', role: 'button', tabindex: '0', title: 'Histórico e clientes esperando', onclick: () => estProduto(p.id), onkeydown: (e) => { if (e.key === 'Enter') estProduto(p.id); } },
+      el('div', { class: 'mk', text: p.marca || '' }),
+      el('div', { class: 'nm' }, p.nome || '', q === 0 ? el('span', { class: 'bd bd-esg', text: 'Esgotado' }) : q === null ? el('span', { class: 'bd bd-sc', text: 'Sem contagem' }) : null,
+        espN ? el('span', { class: 'bd bd-esp', text: espN + ' esperando' }) : null),
+      el('div', { class: 'mt num', text: [p.ml ? p.ml + ' ml' : '', p.tipo, reais(p.vista) + ' à vista'].filter(Boolean).join(' · ') }));
+    const nome = label(p);
+    const setQ = (n, quieto) => estAdd({ op: 'qtd', id: p.id, nome, qtd: n === null ? null : Math.max(0, Math.round(n)) }, quieto);
+    const inp = el('input', { type: 'number', min: '0', step: '1', inputmode: 'numeric', value: q === null ? '' : String(q), placeholder: '–', 'aria-label': 'Quantidade em estoque de ' + nome, 'data-ctl': 'q' });
+    inp.addEventListener('change', () => {
+      const v = inp.value.trim(); if (v === '') { setQ(null); return; }
+      const n = toNum(v); if (!isFinite(n) || n < 0) { toast('Digite a quantidade, por exemplo 3.'); inp.value = q === null ? '' : String(q); return; }
+      setQ(n);
+    });
+    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') inp.blur(); });
+    inp.addEventListener('focus', () => inp.select());
+    const menos = el('button', { type: 'button', 'aria-label': 'Tirar 1 de ' + nome, 'data-ctl': 'm', onclick: () => { const c = estQtd(p.id); setQ(Math.max(0, (c ?? 0) - 1), true); estLinha(p.id, 'm'); } }, '−');
+    const mais = el('button', { type: 'button', 'aria-label': 'Somar 1 em ' + nome, 'data-ctl': 'p', onclick: () => { const c = estQtd(p.id); setQ((c ?? 0) + 1, true); estLinha(p.id, 'p'); } }, '+');
+    const ci = el('input', { type: 'number', min: '0', step: '0.01', inputmode: 'decimal', value: custo ?? '', placeholder: '0,00', 'aria-label': 'Custo de ' + nome, 'data-ctl': 'c' });
+    ci.addEventListener('change', () => {
+      const raw = ci.value.trim(); const v = raw === '' ? null : toNum(raw);
+      if (v !== null && (!isFinite(v) || v < 0)) { toast('Digite um custo válido, por exemplo 350 ou 350,50.'); ci.value = custo ?? ''; return; }
+      estAdd({ op: 'custo', id: p.id, custo: v === null ? null : Math.round(v * 100) / 100 });
+    });
+    ci.addEventListener('keydown', (e) => { if (e.key === 'Enter') ci.blur(); });
+    const lu = el('div', { class: 'lucro num' });
+    if (custo !== null) { const l = Number(p.vista) - custo; lu.append('Lucro à vista', el('strong', { class: l < 0 ? 'neg' : '', text: reais(l) + (p.vista > 0 ? ' (' + Math.round(l / p.vista * 100) + '%)' : '') })); }
+    else lu.append('Coloque o custo para ver o lucro.');
+    const acts = el('div', { class: 'acts' },
+      el('button', { type: 'button', class: 'btn btn-ink btn-sm', onclick: () => estVenda(p.id) }, 'Vendeu'),
+      el('button', { type: 'button', class: 'btn btn-line btn-sm', onclick: () => estEntrada(p.id) }, 'Chegou'));
+    const qg = el('div', { class: 'qg' },
+      el('div', { class: 'stp' }, el('span', { text: 'Em estoque' }), el('div', { class: 'box' }, menos, inp, mais)),
+      el('label', { class: 'cst' }, el('span', { text: 'Custo de cada' }), el('div', { class: 'field' }, ci)), lu);
+    return el('article', { class: 'erow', 'data-row': p.id }, miniFoto(p), info, acts, qg);
+  }
+
+  /* folhas: vender, chegou, produto */
+  function estAbrir(titulo, ...kids) {
+    const b = $('#es-box'); b.replaceChildren(el('h2', { id: 'es-t', text: titulo }), ...kids.flat().filter(Boolean));
+    $('#est-sheet').hidden = false; b.scrollTop = 0;
+  }
+  function estFechar() { $('#est-sheet').hidden = true; S.est.sheetId = null; S.est.sheetTipo = ''; estTudo(); }
+  function estReabrir() { if ($('#est-sheet').hidden || !S.est.sheetId) return; if (S.est.sheetTipo === 'avisar') estAvisar(S.est.sheetId); else if (S.est.sheetTipo === 'prod') estProduto(S.est.sheetId); }
+  const prodLinha = (p) => el('div', { class: 'prow' }, miniFoto(p), el('div', { class: 'info' }, el('div', { class: 'mk', text: p.marca || '' }), el('div', { class: 'nm', text: p.nome || '' }), el('div', { class: 'mt', text: [p.ml ? p.ml + ' ml' : '', p.tipo].filter(Boolean).join(' · ') })));
+  const fld = (rot, inp) => el('div', { class: 'fld' }, el('label', { for: inp.id }, rot), inp);
+  const rodape = (txtOk, ok) => el('div', { class: 'sheet-foot' }, el('span'), el('div', { class: 'right' }, el('button', { type: 'button', class: 'btn btn-line', onclick: estFechar }, 'Cancelar'), el('button', { type: 'button', class: 'btn btn-ink', onclick: ok }, txtOk)));
+  function estVenda(id) {
+    const p = atual().find((x) => x.id === id); if (!p) return;
+    S.est.sheetId = null; S.est.sheetTipo = '';
+    const x = estAtual().itens[id] || {}; const q0 = x.qtd ?? null; const custo = temCusto(x) ? x.custo : null;
+    let forma = 'vista', n = 1;
+    const qi = el('input', { id: 'es-qtd', type: 'number', min: '1', step: '1', inputmode: 'numeric', value: '1' });
+    const vi = el('input', { id: 'es-valor', type: 'number', min: '0', step: '0.01', inputmode: 'decimal', value: String(p.vista ?? '') });
+    const di = el('input', { id: 'es-data', type: 'date', value: hojeSP(), max: hojeSP() });
+    const tot = el('div', { class: 'tot num', 'aria-live': 'polite' });
+    const fp = el('div', { class: 'fp', role: 'group', 'aria-label': 'Como pagou' });
+    const pintarF = () => fp.replaceChildren(...[['vista', 'À vista', p.vista], ['prazo', 'A prazo', p.parcelado]].map(([f, t, v]) =>
+      el('button', { type: 'button', 'aria-pressed': String(forma === f), onclick: () => { forma = f; vi.value = String(v ?? ''); pintarF(); calc(); } }, t, el('small', { text: reais(v || 0) }))));
+    const calc = () => {
+      n = Math.max(1, Math.round(toNum(qi.value) || 1)); const v = toNum(vi.value); tot.replaceChildren();
+      if (!isFinite(v) || v < 0) { tot.append('Digite o valor de cada peça.'); return; }
+      tot.append(el('span', {}, 'Total: ', el('strong', { text: reais(v * n) })));
+      if (custo !== null) { const l = (v - custo) * n; tot.append(el('span', {}, 'Lucro: ', el('strong', { style: 'color:' + (l < 0 ? 'var(--danger)' : 'var(--ok)'), text: reais(l) }), ' (custo ' + reais(custo) + ' cada)')); }
+      else tot.append(el('span', { text: 'Sem custo cadastrado: o lucro desta venda não entra na conta.' }));
+      tot.append(el('span', { text: q0 === null ? 'Este produto está sem contagem no estoque.' : q0 - n < 0 ? 'O estoque marcava só ' + q0 + '. Fica com 0 e o site mostra “Esgotado”.' : q0 - n === 0 ? 'Fica com 0: o site passa a mostrar “Esgotado”.' : 'Fica com ' + (q0 - n) + ' no estoque.' }));
+    };
+    qi.addEventListener('input', calc); vi.addEventListener('input', calc);
+    const salvar = () => {
+      const v = Math.round(toNum(vi.value) * 100) / 100; if (!isFinite(v) || v < 0) { toast('Digite o valor de cada peça.'); return; }
+      const d = /^\d{4}-\d{2}-\d{2}$/.test(di.value) && di.value <= hojeSP() ? di.value : hojeSP();
+      const em = d === hojeSP() ? nowISO() : new Date(d + 'T12:00:00-03:00').toISOString();
+      estAdd({ op: 'venda', id, nome: label(p), qtd: n, valor: v, forma, em });
+      $('#est-sheet').hidden = true;
+      const q1 = estQtd(id);
+      toast('Venda registrada: ' + label(p) + '.' + (q1 === 0 ? ' Ficou esgotado; o site mostra “Esgotado” em 1 a 2 minutos.' : q1 === null ? '' : ' Fica' + (q1 === 1 ? '' : 'm') + ' ' + q1 + ' no estoque.'), 6000);
+      estTudo();
+    };
+    pintarF(); calc();
+    estAbrir('Registrar venda', prodLinha(p), el('div', { class: 'fld' }, el('label', {}, 'Como pagou'), fp),
+      el('div', { class: 'duo' }, fld('Quantidade', qi), fld('Valor de cada (R$)', vi)), fld('Dia da venda', di), tot, rodape('Registrar venda', salvar));
+  }
+  function estEntrada(id) {
+    const p = atual().find((x) => x.id === id); if (!p) return;
+    S.est.sheetId = null; S.est.sheetTipo = '';
+    const E = estAtual(); const x = E.itens[id] || {}; const q0 = x.qtd ?? null; const custo = temCusto(x) ? x.custo : null;
+    const esperando = E.espera.filter((e) => e.produto === id && !e.avisado_em);
+    let n = 1;
+    const qi = el('input', { id: 'es-qtd', type: 'number', min: '1', step: '1', inputmode: 'numeric', value: '1' });
+    const ci = el('input', { id: 'es-custo', type: 'number', min: '0', step: '0.01', inputmode: 'decimal', value: custo ?? '', placeholder: '0,00' });
+    const tot = el('div', { class: 'tot num', 'aria-live': 'polite' });
+    const calc = () => {
+      n = Math.max(1, Math.round(toNum(qi.value) || 1)); tot.replaceChildren();
+      tot.append(el('span', {}, 'Fica com ', el('strong', { text: String((q0 ?? 0) + n) }), ' no estoque.' + (q0 === 0 ? ' Sai de “Esgotado” no site.' : '')));
+      const c = ci.value.trim() === '' ? null : toNum(ci.value);
+      if (c !== null && isFinite(c)) tot.append(el('span', {}, 'Lucro à vista por peça: ', el('strong', { text: reais(Number(p.vista) - c) })));
+      else tot.append(el('span', { text: 'Sem custo, o lucro das vendas dele não entra na conta.' }));
+      if (esperando.length) tot.append(el('span', { text: (esperando.length === 1 ? '1 cliente está esperando' : esperando.length + ' clientes estão esperando') + ' este produto: depois de registrar, aparece o botão para avisar.' }));
+    };
+    qi.addEventListener('input', calc); ci.addEventListener('input', calc);
+    const salvar = () => {
+      const raw = ci.value.trim(); const c = raw === '' ? null : toNum(raw);
+      if (c !== null && (!isFinite(c) || c < 0)) { toast('Digite um custo válido, por exemplo 350 ou 350,50.'); return; }
+      estAdd({ op: 'entrada', id, nome: label(p), qtd: n, custo: c === null ? null : Math.round(c * 100) / 100 });
+      if (esperando.length) { estAvisar(id); return; }
+      $('#est-sheet').hidden = true;
+      toast('Chegada registrada: ' + label(p) + '. Fica' + (estQtd(id) === 1 ? '' : 'm') + ' ' + estQtd(id) + ' no estoque.' + (q0 === 0 ? ' O site tira o “Esgotado” em 1 a 2 minutos.' : ''), 6000);
+      estTudo();
+    };
+    calc();
+    estAbrir('Chegou mercadoria', prodLinha(p), el('div', { class: 'duo' }, fld('Quantas chegaram', qi), fld('Custo de cada (R$)', ci)), tot, rodape('Registrar chegada', salvar));
+  }
+  function estAvisar(id) {
+    const p = atual().find((x) => x.id === id); if (!p) return;
+    S.est.sheetId = id; S.est.sheetTipo = 'avisar';
+    const esp = estAtual().espera.filter((e) => e.produto === id && !e.avisado_em);
+    estAbrir('Chegou! Avise quem pediu', prodLinha(p),
+      el('p', { class: 'small', style: 'margin:0', text: 'Toque em “Avisar no WhatsApp”: a mensagem já vai pronta. Depois toque em “Já avisei” para tirar da espera.' }),
+      esp.length ? el('div', { class: 'mv' }, esp.map((e) => espRow(e, p, false))) : el('p', { class: 'small', style: 'margin:0;color:var(--ok);font-weight:700', text: 'Todos avisados.' }),
+      el('div', { class: 'sheet-foot' }, el('span'), el('div', { class: 'right' }, el('button', { type: 'button', class: 'btn btn-ink', onclick: estFechar }, 'Pronto'))));
+  }
+  function estProduto(id) {
+    const p = atual().find((x) => x.id === id); if (!p) return;
+    S.est.sheetId = id; S.est.sheetTipo = 'prod';
+    const E = estAtual(); const x = E.itens[id] || {}; const q = x.qtd ?? null; const custo = temCusto(x) ? x.custo : null;
+    const resumo = el('div', { class: 'tot num' },
+      el('span', {}, 'Em estoque: ', el('strong', { text: q === null ? 'sem contagem' : String(q) })),
+      el('span', {}, 'Custo de cada: ', el('strong', { text: custo === null ? 'não cadastrado' : reais(custo) })),
+      custo !== null ? el('span', {}, 'Lucro à vista: ', el('strong', { text: reais(Number(p.vista) - custo) }), ' · a prazo: ', el('strong', { text: reais(Number(p.parcelado) - custo) })) : null);
+    const esp = E.espera.filter((e) => e.produto === id && !e.avisado_em);
+    const ni = el('input', { id: 'es-cli', autocomplete: 'off', autocapitalize: 'words', placeholder: 'Nome do cliente' });
+    const ti = el('input', { id: 'es-tel', type: 'tel', inputmode: 'tel', autocomplete: 'off', placeholder: '(28) 99999-9999' });
+    const add = () => {
+      const nome = ni.value.trim().replace(/\s+/g, ' '), tel = ti.value.trim();
+      if (!nome) { toast('Escreva o nome do cliente.'); ni.focus(); return; }
+      if (!waNumero(tel)) { toast('Confira o telefone: coloque o DDD, por exemplo (28) 99999-9999.'); ti.focus(); return; }
+      estAdd({ op: 'esp-add', doc: { id: 'c' + Date.now().toString(36) + hex(3), produto: id, nome: label(p), cliente: nome, telefone: tel, criado_em: nowISO(), avisado_em: '' } });
+      toast(nome + ' está na espera do ' + label(p) + '.'); estProduto(id);
+    };
+    ti.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); add(); } });
+    const hist = E.movimentos.filter((m) => m.produto === id && !m.desfeita_em).sort((a, b) => String(b.em).localeCompare(String(a.em))).slice(0, 15);
+    const ids = byIdAtual();
+    estAbrir(label(p), prodLinha(p), resumo,
+      el('div', { class: 'duo' }, el('button', { type: 'button', class: 'btn btn-ink', onclick: () => estVenda(id) }, 'Vendeu'), el('button', { type: 'button', class: 'btn btn-line', onclick: () => estEntrada(id) }, 'Chegou')),
+      el('div', { class: 'sh-h3', text: 'Clientes esperando' }),
+      el('p', { class: 'small', style: 'margin:0', text: 'Quem pediu para ser avisado quando chegar (pelo botão “Me avisa quando chegar” do site ou no balcão). Fica só aqui, no lugar privado.' }),
+      esp.length ? el('div', { class: 'mv' }, esp.map((e) => espRow(e, p, false))) : null,
+      el('div', { class: 'duo' }, fld('Nome', ni), fld('WhatsApp', ti)),
+      el('button', { type: 'button', class: 'btn btn-line', style: 'align-self:flex-start', onclick: add }, 'Adicionar na espera'),
+      el('div', { class: 'sh-h3', text: 'Histórico' }),
+      hist.length ? el('div', { class: 'mv' }, hist.map((m) => mvRow(m, ids))) : el('p', { class: 'small', style: 'margin:0', text: 'Nada registrado ainda.' }),
+      el('div', { class: 'sheet-foot' }, el('span'), el('div', { class: 'right' }, el('button', { type: 'button', class: 'btn btn-ink', onclick: estFechar }, 'Fechar'))));
+  }
+  function estBadge(id) {
+    if (S.est.estado !== 'ok') return null; const q = estQtd(id);
+    if (q === 0) return el('span', { class: 'bd bd-esg', text: 'Esgotado' });
+    if (q > 0) return el('span', { class: 'bd bd-ok', text: q + ' em estoque' });
+    return null;
   }
 
   /* ---------- entrada ---------- */
@@ -823,8 +1491,8 @@ main.wrap{padding-block:20px 120px;display:flex;flex-direction:column;gap:18px}
       const c = await carregar(); S.base = c.lista; S.baseCommit = c.sha; if (c.cfg) S.cfg = c.cfg;
       store.set(K_CHAVE, chave, lembrar);
       $('#carregando').hidden = true; $('#app').hidden = false; lerPend(); listChips(); tudo(); infoPub(); prepararSkip(); acessos();
-      let aba = 'cat'; try { aba = localStorage.getItem(K_ABA) || 'cat'; } catch {}
-      mostrarVista(aba);
+      let aba = 'inicio'; try { aba = localStorage.getItem(K_ABA) || 'inicio'; } catch {}
+      mostrarVista(aba); estCarregar();
     } catch (e) {
       S.chave = ''; if (e && [401, 403, 404].includes(e.status)) store.del(K_CHAVE);
       $('#carregando').hidden = true; $('#login').hidden = false; $('#login-err').textContent = msgErro(e); renderHeader();
@@ -834,7 +1502,8 @@ main.wrap{padding-block:20px 120px;display:flex;flex-direction:column;gap:18px}
   $('#chave').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('#entrar').click(); });
   $('#sair').onclick = () => {
     if (S.pend.length && !confirm('Há alterações que ainda não foram publicadas. Sair mesmo assim? Elas continuam guardadas neste aparelho.')) return;
-    store.del(K_CHAVE); S.chave = ''; $('#app').hidden = true; $('#pubbar').hidden = true; $('#login').hidden = false; $('#chave').value = ''; renderHeader();
+    if (S.est.pend.length && !confirm('Algumas alterações do estoque ainda não foram salvas no GitHub. Sair mesmo assim? Elas continuam guardadas neste aparelho e vão na próxima vez que você entrar.')) return;
+    store.del(K_CHAVE); S.chave = ''; clearTimeout(estT); clearTimeout(estErroT); S.est.estado = 'nada'; S.est.base = estVazio(); S.est.pend = []; S.esgPub = null; estCache = null; $('#est-sheet').hidden = true; $('#app').hidden = true; $('#pubbar').hidden = true; $('#login').hidden = false; $('#chave').value = ''; renderHeader();
   };
   $('#tab-ativo').onclick = () => { S.status = 'ativo'; $('#tab-ativo').setAttribute('aria-pressed', 'true'); $('#tab-arquivado').setAttribute('aria-pressed', 'false'); render(); };
   $('#tab-arquivado').onclick = () => { S.status = 'arquivado'; $('#tab-arquivado').setAttribute('aria-pressed', 'true'); $('#tab-ativo').setAttribute('aria-pressed', 'false'); render(); };
@@ -849,10 +1518,14 @@ main.wrap{padding-block:20px 120px;display:flex;flex-direction:column;gap:18px}
   $('#ed-foto').addEventListener('change', (e) => { const f = e.target.files && e.target.files[0]; if (f) escolherFoto(f); e.target.value = ''; });
   ['#f-vista', '#f-parcelado'].forEach((s) => $(s).addEventListener('input', edCalc));
   $('#editor').addEventListener('click', (e) => { if (e.target.id === 'editor') fecharEditor(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#editor').hidden) fecharEditor(); });
+  document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (!$('#est-sheet').hidden) estFechar(); else if (!$('#editor').hidden) fecharEditor(); });
   window.addEventListener('beforeunload', (e) => { if (S.publicando) { e.preventDefault(); e.returnValue = ''; } });
   // dados da loja
   $('#v-cat').onclick = () => mostrarVista('cat'); $('#v-loja').onclick = () => mostrarVista('loja');
+  $('#v-inicio').onclick = () => mostrarVista('inicio'); $('#v-est').onclick = () => mostrarVista('est');
+  $('#e-q').addEventListener('input', (e) => { S.est.q = e.target.value; estRender(); });
+  $('#e-list').addEventListener('focusout', () => setTimeout(() => { if (S.est.renderDepois) estRender(); }, 0));
+  $('#est-sheet').addEventListener('click', (e) => { if (e.target.id === 'est-sheet') estFechar(); });
   $('#l-parcelas').replaceChildren(...Array.from({ length: 11 }, (_, i) => el('option', { value: String(i + 2) }, 'em até ' + (i + 2) + 'x')));
   $('#l-guardar').onclick = lojaGuardar; $('#l-add').onclick = adicionarSecao;
   $('#l-nova').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); adicionarSecao(); } });
@@ -877,7 +1550,7 @@ main.wrap{padding-block:20px 120px;display:flex;flex-direction:column;gap:18px}
   }
   function atualizarSePuder() {
     if (!versaoNova) return;
-    const ocupado = S.publicando || !$('#editor').hidden || (document.activeElement && /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName));
+    const ocupado = S.publicando || S.est.enviando || !$('#editor').hidden || !$('#est-sheet').hidden || (document.activeElement && /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName));
     if (ocupado) { setTimeout(atualizarSePuder, 3000); return; }
     const k = 'painel-atualizou-' + versaoNova;
     try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1'); } catch {}   // uma tentativa por versão

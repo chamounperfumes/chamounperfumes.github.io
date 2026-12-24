@@ -191,6 +191,16 @@ footer img{width:120px;height:auto;opacity:.75}
 .pick::after{content:"";position:absolute;inset:-8px}
 .pickbig{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:14px;min-height:52px;border-radius:14px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;font-weight:800;font-size:15px;cursor:pointer;padding:8px 14px}
 .pickbig svg{width:18px;height:18px;flex:none}
+/* Esgotado (o painel da loja marca quando o estoque chega a 0) */
+.esg{position:absolute;left:-2px;top:0;z-index:1;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:#fff;color:var(--ink);border:1.5px solid var(--ink);border-radius:6px;padding:3px 7px}
+.card.off .ph img{opacity:.42;filter:grayscale(.6)}
+.sz>div.off .pv{opacity:.55}
+.sz .off-t{display:block;margin-top:3px;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.pickbig.lin{background:var(--card);color:var(--ink)}
+a.pickbig{text-decoration:none}
+.avn{margin:8px 4px 0;font-size:12.5px;color:var(--soft);text-align:center;line-height:1.4}
+.flag.off{background:var(--chip);color:var(--ink)}
+.esg-t{font-weight:800;color:var(--ink)}
 .pickbig[aria-pressed="true"]{background:var(--card);color:var(--ink)}
 .pickbig small{font-weight:600;color:var(--soft);font-size:12.5px}
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;flex-direction:column;align-items:flex-end;gap:10px;padding:0 max(16px,env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));pointer-events:none}
@@ -335,10 +345,11 @@ body.tem-lista footer .wrap{padding-bottom:150px}
     const ph = el('div', 'ph');
     if (p.img) { const i = el('img'); i.src = p.img; i.alt = p.marca + ' ' + p.nome; i.loading = 'lazy'; i.decoding = 'async'; ph.append(i); }
     else ph.append(el('span', 'none'));
+    if (p.esgotado) { a.classList.add('off'); ph.append(el('span', 'esg', 'Esgotado')); }
     const pk = el('button', 'pick'); pk.type = 'button'; pk.dataset.g = String(p._g.i); pintarPick(pk, p._g);
     pk.onclick = (e) => { e.stopPropagation(); alternar(p._g); };
     pk.onkeydown = (e) => e.stopPropagation();
-    ph.append(pk);
+    if (!esgTodo(p._g)) ph.append(pk);
     const pr = el('div', 'pr num');
     const v = el('div', 'v'); v.append(el('b', '', 'R$ ' + money(p.vista)), el('span', '', 'à vista'));
     const ap = el('div', 'a'); ap.append(el('b', '', 'R$ ' + money(p.parcelado)), el('span', '', 'a prazo'));
@@ -346,7 +357,7 @@ body.tem-lista footer .wrap{padding-bottom:150px}
     const np = nParc(p);
     if (np > 1) { const x = el('div', 'x'); x.append('em até ' + np + 'x de ', el('b', '', 'R$ ' + money(parc(p.parcelado, np)))); pr.append(x); }
     a.append(ph, el('div', 'mk', p.marca), el('div', 'nm', p.nome), el('div', 'mt', [p.ml ? p.ml + ' ml' : '', p.tipo].filter(Boolean).join(' · ')), pr);
-    a.tabIndex = 0; a.setAttribute('role', 'button'); a.setAttribute('aria-label', [p.marca, p.nome].filter(Boolean).join(' ') + (ehPerf(p) ? ' — ver notas e preços' : ' — ver detalhes e preços'));
+    a.tabIndex = 0; a.setAttribute('role', 'button'); a.setAttribute('aria-label', [p.marca, p.nome].filter(Boolean).join(' ') + (p.esgotado ? ' (esgotado)' : '') + (ehPerf(p) ? ' — ver notas e preços' : ' — ver detalhes e preços'));
     a.onclick = () => abrirDetalhe(p._g);
     a.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirDetalhe(p._g); } };
     return a;
@@ -454,6 +465,7 @@ body.tem-lista footer .wrap{padding-bottom:150px}
     g.tam.push(p); p._g = g;
   }
   grupos.forEach((g) => g.tam.sort((a, b) => (a.ml || 0) - (b.ml || 0)));
+  const esgTodo = (g) => g.tam.every((t) => t.esgotado);
   const menorPreco = (g) => Math.min(...g.tam.map((t) => Number(t.vista)));
   const gPerf = grupos.filter((g) => ehPerf(g.p));
   const nomesNorm = [...new Set(gPerf.map((g) => norm(g.p.nome).replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim()))].filter((n) => n.length >= 3).sort((a, b) => b.length - a.length);
@@ -566,7 +578,7 @@ body.tem-lista footer .wrap{padding-bottom:150px}
       if ((st.tags.size || alvoV) && !v.tem) continue;
       out.push({ g, s, hits, notasAchadas, sim });
     }
-    out.sort((a, b) => b.s - a.s || menorPreco(a.g) - menorPreco(b.g));
+    out.sort((a, b) => (esgTodo(a.g) - esgTodo(b.g)) || b.s - a.s || menorPreco(a.g) - menorPreco(b.g));
     if (st.familia.length && !st.parecido) {
       const proprios = st.familia.filter((g) => servePara(g.p.secao, st.secao)).map((g) => ({ g, s: 99, hits: [], notasAchadas: [], proprio: true }));
       return proprios.concat(out.slice(0, 6));
@@ -642,6 +654,7 @@ body.tem-lista footer .wrap{padding-bottom:150px}
       const a = el('span', 'nw'); if (g.tam.length > 1 && t.ml) a.append(t.ml + ' ml: ');
       a.append(el('b', '', 'R$ ' + money(t.vista)), ' à vista');
       box.append(a, ' · ', el('span', 'nw', 'R$ ' + money(t.parcelado) + ' a prazo'));
+      if (t.esgotado) box.append(' · ', el('span', 'nw esg-t', 'esgotado'));
     });
     return box;
   }
@@ -650,7 +663,8 @@ body.tem-lista footer .wrap{padding-bottom:150px}
     const b = el('button', 'res'); b.type = 'button'; b.onclick = () => abrirDetalhe(g);
     const info = el('div');
     if (r.proprio) info.append(el('span', 'flag', 'O que você citou'));
-    else if (primeiro) info.append(el('span', 'flag', 'Mais indicado'));
+    else if (primeiro && !esgTodo(g)) info.append(el('span', 'flag', 'Mais indicado'));
+    if (esgTodo(g)) info.append(el('span', 'flag off', 'Esgotado'));
     info.append(el('div', 'mk', p.marca), el('div', 'nm', p.nome), el('div', 'mt', [p.secao === 'Masculinos' ? 'Masculino' : p.secao === 'Femininos' ? 'Feminino' : p.secao, g.tam.map((t) => t.ml ? t.ml + ' ml' : '').filter(Boolean).join(' / '), p.tipo].filter(Boolean).join(' · ')));
     const why = el('div', 'why');
     (r.hits || []).forEach((t) => why.append(el('span', 'tg', NOME_TAG[t] || t)));
@@ -761,11 +775,12 @@ body.tem-lista footer .wrap{padding-bottom:150px}
     top.append(foto(p), tx); shB.append(top);
     const sz = el('div', 'sz num');
     for (const t of g.tam) {
-      const row = el('div'); const pv = el('div', 'pv');
+      const row = el('div', t.esgotado ? 'off' : ''); const pv = el('div', 'pv');
       const np = nParc(t);
       pv.append(el('b', '', 'R$ ' + money(t.vista)), ' à vista', el('br'), 'R$ ' + money(t.parcelado) + ' a prazo');
       if (np > 1) pv.append(el('br'), 'em até ' + np + 'x de ', el('i', '', 'R$ ' + money(parc(t.parcelado, np))));
-      row.append(el('span', 'ml', t.ml ? t.ml + ' ml' : 'Preço'), pv); sz.append(row);
+      const ml = el('span', 'ml', t.ml ? t.ml + ' ml' : 'Preço'); if (t.esgotado) ml.append(el('span', 'off-t', 'Esgotado'));
+      row.append(ml, pv); sz.append(row);
     }
     shB.append(sz);
     const pb = el('button', 'pickbig'); pb.type = 'button';
@@ -775,7 +790,10 @@ body.tem-lista footer .wrap{padding-bottom:150px}
       else pb.append(ehPerf(p) ? 'Quero experimentar na loja' : 'Quero ver na loja');
     };
     pb.onclick = () => { alternar(g); pintar(); };
-    pintar(); shB.append(pb);
+    pintar();
+    const fora = g.tam.filter((t) => t.esgotado);
+    if (fora.length < g.tam.length) shB.append(pb);
+    if (fora.length) avisar(g, fora, fora.length === g.tam.length);
     if (p.acordes && p.acordes.length) {
       shB.append(el('div', 'h4', 'Acordes principais'));
       const ac = el('div', 'acc'); p.acordes.slice(0, 8).forEach((a, i) => ac.append(el('span', 'tg' + (i < 3 ? '' : ' l'), a))); shB.append(ac);
@@ -871,11 +889,24 @@ body.tem-lista footer .wrap{padding-bottom:150px}
   }
   { const li = document.getElementById('loja-info'); li.hidden = !infoLoja(li); }
 
+  /* ---------- Esgotado: "Me avisa quando chegar" (mensagem pronta no WhatsApp da loja) ---------- */
+  function avisar(g, fora, todos) {
+    const nome = nomeG(g); const tams = fora.map((t) => (t.ml ? t.ml + ' ml' : '')).filter(Boolean);
+    const oque = nome + (tams.length ? ' ' + tams.join(' e ') : '');
+    const txt = 'Olá! Vi no site da loja que o ' + oque + ' está esgotado. Pode me avisar quando chegar?';
+    const rot = todos || !tams.length ? 'Me avisa quando chegar' : 'Me avisa quando chegar o ' + tams.join(' e ');
+    let a = null;
+    if (WA) a = botao(rot, 'https://wa.me/' + WA + '?text=' + encodeURIComponent(txt), ICO.msg, '', 'Avise-me: ' + oque);
+    else if (IG) { a = botao(rot, 'https://ig.me/m/' + IG, ICO.ig, '', 'Avise-me: ' + oque); a.addEventListener('click', () => { copiar(txt); aviso('Mensagem copiada. Cole na conversa do Instagram.'); }); }
+    if (a) { a.className = 'pickbig' + (todos ? '' : ' lin'); shB.append(a); }
+    shB.append(el('p', 'avn', todos ? (g.tam.length > 1 ? 'Todos os tamanhos estão esgotados no momento.' : 'Esgotado no momento.') + (a ? ' Mande a mensagem que a gente te avisa quando chegar.' : '') : 'O ' + tams.join(' e ') + ' está esgotado no momento.'));
+  }
+
   /* ---------- Tela: minha lista ---------- */
   function textoLista() {
     const gs = daLista(); const so = gs.every((g) => !ehPerf(g.p));
     return 'Olá! Separei no site da loja e quero ' + (so ? 'ver' : 'experimentar') + ':\n' +
-      gs.map((g) => '• ' + [g.p.marca, g.p.nome, g.p.tipo].filter(Boolean).join(' ')).join('\n') + '\nQuando posso passar aí?';
+      gs.map((g) => '• ' + [g.p.marca, g.p.nome, g.p.tipo].filter(Boolean).join(' ') + (esgTodo(g) ? ' (vi que está esgotado)' : '')).join('\n') + '\nQuando posso passar aí?';
   }
   async function copiar(t) {
     try { await navigator.clipboard.writeText(t); return true; } catch {}
